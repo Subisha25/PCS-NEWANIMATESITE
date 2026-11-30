@@ -13,6 +13,7 @@ import {
   ExternalLink
 } from "lucide-react";
 import billingVideosData from "./billingVideosData";
+import spLogo from "./images/doc/sp_logo_nobg.png";
 import "./BillingDemoPage.css";
 
 const BillingDemoPage = () => {
@@ -198,22 +199,35 @@ const BillingDemoPage = () => {
                   </a>
                 </div>
               ) : (
-                <video
-                  ref={videoRef}
-                  key={currentVideo.videoUrl}
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={currentVideo.poster}
-                  onEnded={handleVideoEnded}
-                  onPlay={() => setIsPlaying(true)}
-                  onPause={() => setIsPlaying(false)}
-                  onError={() => setVideoError(true)}
-                  className="main-theater-video"
-                >
-                  <source src={currentVideo.videoUrl} type="video/mp4" />
-                  Your browser does not support HTML5 video.
-                </video>
+                <>
+                  <video
+                    ref={videoRef}
+                    key={currentVideo.videoUrl}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={currentVideo.poster}
+                    onEnded={handleVideoEnded}
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    onError={() => setVideoError(true)}
+                    className="main-theater-video"
+                  >
+                    <source src={currentVideo.videoUrl} type="video/mp4" />
+                    Your browser does not support HTML5 video.
+                  </video>
+
+                  {/* Watermark cover overlay fallback if original Cloudinary stream is used */}
+                  {currentVideo.id === 1 && currentVideo.videoUrl.includes("cloudinary") && (
+                    <div className="video-watermark-overlay" title="SP Logo">
+                      <img
+                        src={spLogo}
+                        alt="SP Logo"
+                        className="watermark-overlay-img"
+                      />
+                    </div>
+                  )}
+                </>
               )}
             </div>
 

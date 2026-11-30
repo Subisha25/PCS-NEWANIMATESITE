@@ -14,7 +14,11 @@ export default function CommonButton({
         
       <button className="btn-primaryhome" onClick={onClick}>
         <div className="icon-circle">
-          <img src={icon} alt="icon" />
+          {typeof icon === "string" ? (
+            <img src={icon} alt="icon" />
+          ) : (
+            icon
+          )}
         </div>
         {text}
       </button>

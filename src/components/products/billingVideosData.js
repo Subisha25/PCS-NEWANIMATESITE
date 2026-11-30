@@ -15,7 +15,7 @@ export const billingVideosData = [
     name: "Introduction vdo",
     title: "Introduction vdo",
     category: "Core Operations",
-    videoUrl: "https://res.cloudinary.com/bwdzdpcn/video/upload/v1794466308/PBS_Introduction_as4mvb.mp4",
+    videoUrl: "/videos/PBS_Introduction_SP.mp4",
     poster: BillingPoster,
     description: "Introductory overview and demonstration of the Professional Billing Software platform and its key capabilities."
   },

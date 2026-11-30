@@ -147,19 +147,14 @@ const Products = () => {
                 />
 
                 {(product.id === 4 || product.demoRoute) && (
-                  <button
-                    type="button"
-                    className="product-page-demo-btn"
+                  <CommonButton
+                    text="Watch AI Demo"
+                    icon={<Play size={14} fill="white" color="white" style={{ marginLeft: "2px" }} />}
                     onClick={(e) => {
                       e.stopPropagation();
                       navigate(product.demoRoute || "/billing-software-demo");
                     }}
-                  >
-                    <div className="product-page-demo-icon">
-                      <Play size={13} fill="white" />
-                    </div>
-                    <span>Watch AI Demo</span>
-                  </button>
+                  />
                 )}
               </div>
 

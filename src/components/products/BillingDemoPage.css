@@ -301,6 +301,29 @@ body.billing-demo-active .header .header-menu a:hover {
   background: #000000;
 }
 
+/* Watermark cover overlay for Video 01 (SP Logo) */
+.video-watermark-overlay {
+  position: absolute;
+  left: 90.57%;
+  top: 81.85%;
+  transform: translate(-50%, -50%);
+  width: 6.77%;
+  aspect-ratio: 1 / 1;
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.watermark-overlay-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  opacity: 0.55;
+}
+
 /* Fallback card */
 .video-error-card {
   text-align: center;
