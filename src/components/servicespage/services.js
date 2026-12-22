@@ -10,6 +10,7 @@ import ServiceBtnImg from "../assets/services/tool.png";
 import CommonTopTag from '../common/toptag';
 import { useNavigate } from "react-router-dom";
 import TechLogoStrip from "./serviceteach";
+import StrategicSection from "./StrategicSection";
 // import "./workprocess.css";
 
 const ServicesSection = () => {
@@ -117,6 +118,7 @@ const ServicesSection = () => {
   ];
 
   return (
+    <>
     <div className="services-container" style={{
       backgroundImage: `url(${BackgroundImg})`,
       backgroundSize: 'cover',
@@ -655,6 +657,8 @@ const ServicesSection = () => {
       <TechLogoStrip />
 
     </div>
+    <StrategicSection />
+    </>
   );
 };
 
