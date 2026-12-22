@@ -95,8 +95,7 @@ export default function StrategicSection() {
     }
 
     const mm = gsap.matchMedia();
-    let ovalTween = null;
-    let ovalDrawn = false;
+    let ovalIntroTween = null;
 
     const buildTimeline = (scrollDistance, isMobile) => {
       const ctx = gsap.context(() => {
@@ -106,18 +105,32 @@ export default function StrategicSection() {
         const taglineEl = taglineRef.current;
         const ovalPath = ovalPathRef.current;
 
-        // Measure exact SVG oval path length for smooth 0.8s stroke draw
+        // Measure exact SVG oval path length & draw once as section enters viewport
         let ovalLength = 300;
         if (ovalPath && typeof ovalPath.getTotalLength === "function") {
           ovalLength = ovalPath.getTotalLength();
           gsap.set(ovalPath, {
             strokeDasharray: ovalLength,
             strokeDashoffset: ovalLength,
-            opacity: 0.35,
+            opacity: 1,
+          });
+
+          ScrollTrigger.create({
+            trigger: sectionRef.current,
+            start: "top 85%",
+            once: true,
+            onEnter: () => {
+              ovalIntroTween = gsap.to(ovalPath, {
+                strokeDashoffset: 0,
+                duration: 0.8,
+                ease: "power2.out",
+              });
+            },
           });
         }
 
-        // Opening frame matches screenshot 1: all 3 words bright white, tagline subtle
+        // Opening frame matches reference Frame 1:
+        // All 3 words AND "Each essential. Each in sync." start at full bright white
         gsap.set(words, { opacity: 1, force3D: true });
         gsap.set(highlights, {
           scaleX: 0,
@@ -125,7 +138,7 @@ export default function StrategicSection() {
           force3D: true,
         });
         if (taglineEl) {
-          gsap.set(taglineEl, { opacity: 0.24, force3D: true });
+          gsap.set(taglineEl, { opacity: 1, force3D: true });
         }
 
         const getStartY = (card) =>
@@ -144,29 +157,7 @@ export default function StrategicSection() {
           });
         });
 
-        const triggerOval = (shouldDraw) => {
-          if (!ovalPath || shouldDraw === ovalDrawn) return;
-          ovalDrawn = shouldDraw;
-          if (ovalTween) ovalTween.kill();
-
-          if (shouldDraw) {
-            ovalTween = gsap.to(ovalPath, {
-              strokeDashoffset: 0,
-              opacity: 1,
-              duration: 0.8,
-              ease: "power2.out",
-              overwrite: "auto",
-            });
-          } else {
-            ovalTween = gsap.to(ovalPath, {
-              strokeDashoffset: ovalLength,
-              opacity: 0.35,
-              duration: 0.35,
-              ease: "power2.in",
-              overwrite: "auto",
-            });
-          }
-        };
+        const DIM_OPACITY = 0.22;
 
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -174,123 +165,147 @@ export default function StrategicSection() {
             start: "top top",
             end: `+=${scrollDistance}`,
             pin: stageRef.current,
-            scrub: 0.6,
+            scrub: 0.75,
             anticipatePin: 1,
             invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              // Draw SVG oval smoothly over 0.8s once the finale begins
-              triggerOval(self.progress >= 0.82);
-            },
           },
         });
 
-        // Subtle opening hold showing all 3 words in pure bright white
-        tl.to({}, { duration: 0.45 }, 0);
+        // Subtle opening hold showing all 3 words + tagline bright white (Frame 1)
+        tl.to({}, { duration: 0.25 }, 0);
 
-        // Continuous bottom -> top travel timing for each content card
+        // Continuous bottom -> top travel synced directly with smooth gradual fades
         const stages = [
-          { idx: 0, cardStart: 0.4, cardDur: 2.35, focusStart: 0.4, focusEnd: 2.55 },
-          { idx: 1, cardStart: 2.45, cardDur: 2.35, focusStart: 2.55, focusEnd: 4.7 },
-          { idx: 2, cardStart: 4.5, cardDur: 2.35, focusStart: 4.7, focusEnd: 6.85 },
+          { idx: 0, cardStart: 0.25, cardDur: 2.8 },
+          { idx: 1, cardStart: 2.95, cardDur: 2.8 },
+          { idx: 2, cardStart: 5.65, cardDur: 2.8 },
         ];
 
-        // Dim non-active words cleanly as Stage 1 begins
+        // Frame 2 -> Frame 6: While Card 1 glides from bottom to top,
+        // BRAND, PRODUCT, and the tagline (with oval) slowly & linearly fade 1 -> 0.22
         tl.to(
           [words[1], words[2]],
-          { opacity: 0.18, duration: 0.42, ease: "power2.out" },
-          0.38
+          { opacity: DIM_OPACITY, duration: 1.95, ease: "none" },
+          0.25
         );
-
-        stages.forEach(({ idx, cardStart, cardDur, focusStart, focusEnd }) => {
-          const card = cards[idx];
-          const word = words[idx];
-          const highlight = highlights[idx];
-
-          // Focus active word bright white + wipe translucent highlight behind it
-          if (idx > 0) {
-            tl.to(
-              word,
-              { opacity: 1, duration: 0.4, ease: "power2.out" },
-              focusStart - 0.15
-            );
-          }
-
-          tl.fromTo(
-            highlight,
-            { scaleX: 0, transformOrigin: "left center" },
-            { scaleX: 1, duration: 0.45, ease: "power2.out" },
-            focusStart
-          );
-
-          // Card glides continuously from BELOW viewport upward past center & out the TOP
-          if (card) {
-            tl.fromTo(
-              card,
-              {
-                xPercent: isMobile ? -50 : 0,
-                yPercent: -50,
-                y: () => getStartY(card),
-              },
-              {
-                xPercent: isMobile ? -50 : 0,
-                yPercent: -50,
-                y: () => getEndY(card),
-                duration: cardDur,
-                ease: "none",
-              },
-              cardStart
-            );
-          }
-
-          // Release highlight & dim word smoothly as next stage takes over
-          tl.to(
-            highlight,
-            { scaleX: 0, transformOrigin: "right center", duration: 0.35, ease: "power2.in" },
-            focusEnd - 0.25
-          );
-
-          if (idx < stages.length - 1) {
-            tl.to(
-              word,
-              { opacity: 0.18, duration: 0.38, ease: "power2.inOut" },
-              focusEnd - 0.2
-            );
-          }
-        });
-
-        // Finale: All 3 words brighten back together + tagline & SVG oval reveal
-        tl.to(
-          [words[0], words[1], words[2]],
-          { opacity: 1, duration: 0.65, ease: "power2.out" },
-          6.85
-        );
-
         if (taglineEl) {
           tl.to(
             taglineEl,
-            { opacity: 1, duration: 0.65, ease: "power2.out" },
-            6.9
+            { opacity: DIM_OPACITY, duration: 1.85, ease: "none" },
+            0.25
           );
         }
 
-        // Comfortable closing hold before releasing pin naturally
-        tl.to({}, { duration: 1.1 }, 7.55);
+        // Scroll-driven card travel (bottom -> top)
+        stages.forEach(({ idx, cardStart, cardDur }) => {
+          const card = cards[idx];
+          if (!card) return;
+          tl.fromTo(
+            card,
+            {
+              xPercent: isMobile ? -50 : 0,
+              yPercent: -50,
+              y: () => getStartY(card),
+            },
+            {
+              xPercent: isMobile ? -50 : 0,
+              yPercent: -50,
+              y: () => getEndY(card),
+              duration: cardDur,
+              ease: "none",
+            },
+            cardStart
+          );
+        });
+
+        // Subtle highlight wipe aligned to each active word
+        tl.fromTo(
+          highlights[0],
+          { scaleX: 0, transformOrigin: "left center" },
+          { scaleX: 1, duration: 0.8, ease: "sine.inOut" },
+          0.25
+        ).to(
+          highlights[0],
+          { scaleX: 0, transformOrigin: "right center", duration: 0.8, ease: "sine.inOut" },
+          2.25
+        );
+
+        // Stage 1 -> Stage 2 slow overlapping cross-fade (STRATEGY 1->0.22, BRAND 0.22->1)
+        tl.to(
+          words[0],
+          { opacity: DIM_OPACITY, duration: 1.25, ease: "sine.inOut" },
+          2.65
+        ).to(
+          words[1],
+          { opacity: 1, duration: 1.25, ease: "sine.inOut" },
+          2.85
+        );
+
+        tl.fromTo(
+          highlights[1],
+          { scaleX: 0, transformOrigin: "left center" },
+          { scaleX: 1, duration: 0.8, ease: "sine.inOut" },
+          3.05
+        ).to(
+          highlights[1],
+          { scaleX: 0, transformOrigin: "right center", duration: 0.8, ease: "sine.inOut" },
+          4.95
+        );
+
+        // Stage 2 -> Stage 3 slow overlapping cross-fade (BRAND 1->0.22, PRODUCT 0.22->1)
+        tl.to(
+          words[1],
+          { opacity: DIM_OPACITY, duration: 1.25, ease: "sine.inOut" },
+          5.35
+        ).to(
+          words[2],
+          { opacity: 1, duration: 1.25, ease: "sine.inOut" },
+          5.55
+        );
+
+        tl.fromTo(
+          highlights[2],
+          { scaleX: 0, transformOrigin: "left center" },
+          { scaleX: 1, duration: 0.8, ease: "sine.inOut" },
+          5.75
+        ).to(
+          highlights[2],
+          { scaleX: 0, transformOrigin: "right center", duration: 0.8, ease: "sine.inOut" },
+          7.65
+        );
+
+        // Finale: As Card 3 exits past center/top, STRATEGY, BRAND & tagline
+        // all slowly fade back IN together (0.22 -> 1), mirroring Frame 1
+        tl.to(
+          [words[0], words[1]],
+          { opacity: 1, duration: 1.45, ease: "none" },
+          7.95
+        );
+        if (taglineEl) {
+          tl.to(
+            taglineEl,
+            { opacity: 1, duration: 1.45, ease: "none" },
+            7.95
+          );
+        }
+
+        // Gentle breathing hold before releasing pin naturally
+        tl.to({}, { duration: 0.7 }, 9.4);
       }, sectionRef);
 
       return () => {
-        if (ovalTween) ovalTween.kill();
-        ovalDrawn = false;
+        if (ovalIntroTween) ovalIntroTween.kill();
         ctx.revert();
       };
     };
 
     // Desktop & laptop
-    mm.add("(min-width: 901px)", () => buildTimeline("420%", false));
+    mm.add("(min-width: 901px)", () => buildTimeline("480%", false));
     // Mobile & tablet
-    mm.add("(max-width: 900px)", () => buildTimeline("380%", true));
+    mm.add("(max-width: 900px)", () => buildTimeline("420%", true));
 
     return () => {
-      if (ovalTween) ovalTween.kill();
+      if (ovalIntroTween) ovalIntroTween.kill();
       mm.revert();
     };
   }, [prefersReducedMotion]);
