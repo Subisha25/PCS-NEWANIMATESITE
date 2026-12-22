@@ -13,91 +13,30 @@
   --small-text-font-size: 14px;
 }
 
-/* Global reset-ish */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  
 }
-/* Custom font */
+
 @font-face {
   font-family: "WF Visual Sans";
   src: url("/public/fonts/V0.3/V0.3/VF/WFVisualSansVF.woff2") format("woff2");
-  /* font-weight: 100 900;*/
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
-/* Gradient text helper */
+/* =========================================================
+   SHARED HELPERS (kept intact for CommonButton & other pages)
+   ========================================================= */
 .gradient-text {
   background: linear-gradient(90deg, #03045e, #ff006e);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
   font-family: "Playfair Display", serif;
   font-weight: 600;
-}
-
-/* ✅ Hero wrapper – creates scroll space under fixed banner */
-.hero-wrapper {
-  position: relative;
-  min-height: 100vh;         /* mobile safe */
-}
-
-/* 🎥 Banner – FULL SCREEN + FIXED */
-.banner {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  padding-top: 70px;          /* header space for mobile, will adjust in media queries */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  overflow: hidden;
-  z-index: 0;
-}
-
-
-/* 🎥 Background video full screen */
-.bg-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-}
-
-
-/* Text content above video (inside banner) */
-.banner-content {
-  max-width: 900px;
-  width: 100%;
-  position: relative;
-  z-index: 1;
-  padding: 0 16px;
-}
-
-/* Main heading – responsive using clamp */
-.homebanner-title {
-  font-family: "WF Visual Sans", sans-serif;
-  font-weight: 700;
-  font-size: 74px; /* scales from small to large screens */
-  line-height: 1.25;
-  color: #000;
-  margin: 0 0 16px 0;
-}
-
-/* Main heading – responsive using clamp */
-.homebanner-titles {
-  font-family: "WF Visual Sans", sans-serif;
-  font-weight: 400;
-  font-size: 24px; /* scales from small to large screens */
-  line-height: 1.25;
-  color: #000;
-  margin: 0 0 16px 0;
 }
 
 .blue {
@@ -109,70 +48,14 @@
   font-family: var(--playfair-fonts);
 }
 
-/* Optional subtitle (if you have one) */
-.banner-subtitle {
-  font-size: clamp(0.9rem, 2.4vw, 1.1rem);
-  line-height: 1.6;
-  color: #222;
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-/* 🔤 Typewriter word style (build/learn) */
-.typing-word {
-  display: inline-block;
-  color: var(--button-primary);
-  /* border-right: 2px solid var(--button-primary); */
-  padding-right: 4px;
-  /* animation: blinkCursor 0.7s steps(1) infinite; */
-}
-.white-overlay {
-  position: absolute;
-  inset: 0;
-
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-
-  opacity: 0.4;        /* adjust pannalaam */
-  z-index: 1;
-  pointer-events: none;
-}
-.white-overlay {
-  opacity: 0.65;   /* 👈 0.25 – 0.45 range best */
-}
-
-/* blinking cursor */
-@keyframes blinkCursor {
-  0% {
-    border-color: var(--button-primary);
-  }
-  50% {
-    border-color: transparent;
-  }
-  100% {
-    border-color: var(--button-primary);
-  }
-}
-
-/* Buttons wrapper */
-.banner-buttons {
-  margin-top: 32px;
-  display: flex;
-  flex-direction: column;  /* mobile first: stacked */
-  gap: 16px;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Primary CTA */
+/* Primary CTA (shared with CommonButton) */
 .btn-primaryhome {
-  font-family: "WF Visual Sans";
-font-weight: 500;
+  font-family: "WF Visual Sans", sans-serif;
+  font-weight: 500;
   background: var(--button-secondary);
   color: #000;
   border: none;
-  padding: 6px 20px 6px 6px;
+  padding: 6px 22px 6px 6px;
   font-size: 0.95rem;
   border-radius: 50px;
   display: inline-flex;
@@ -180,21 +63,20 @@ font-weight: 500;
   gap: 12px;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
-
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   justify-content: center;
+  min-height: 44px;
 }
 
 .btn-primaryhome:hover {
-  transform: translateY(-1px);
-  /* box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15); */
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(16, 17, 102, 0.14);
   background: #e8e8e8;
 }
 
-/* Icon circle inside primary button */
 .icon-circle {
-  width: 34px;
-  height: 34px;
+  width: 37px;
+  height: 37px;
   background: var(--button-primary);
   border-radius: 50%;
   display: flex;
@@ -208,21 +90,607 @@ font-weight: 500;
   height: 14px;
 }
 
-/* Secondary link button */
 .btn-link {
   background: none;
   border: none;
-  font-size: 0.95rem;
+  font-size: 0.98rem;
   text-decoration: underline;
+  text-underline-offset: 4px;
   cursor: pointer;
-  /* color: #000; */
-  padding: 0;
+  padding: 6px 4px;
   font-weight: 500;
-  font-family: "WF Visual Sans" !important;
-color: #101166;
+  font-family: "WF Visual Sans", sans-serif !important;
+  color: #101166;
+  transition: opacity 0.2s ease;
+  min-height: 36px;
 }
 
-/* ✅ Next sections – appear ABOVE the fixed hero */
+.btn-link:hover {
+  opacity: 0.72;
+}
+
+/* =========================================================
+   SCROLL-DRIVEN PINNED HERO SECTION (DESKTOP / LAPTOP / TABLET)
+   ========================================================= */
+.pcs-hero-section {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+  background-color: #eceef3;
+  overflow-x: clip;
+}
+
+.pcs-hero-pin {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: #eef0f4;
+}
+
+/* Flowing abstract light-grey background layers */
+.pcs-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: saturate(0.4) contrast(1.03);
+  z-index: 0;
+}
+
+.pcs-hero-bg-texture {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pcs-hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 62%, rgba(124, 78, 214, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 18% 22%, rgba(16, 17, 102, 0.07) 0%, transparent 48%),
+    radial-gradient(circle at 82% 20%, rgba(130, 74, 210, 0.06) 0%, transparent 46%),
+    linear-gradient(180deg, rgba(244, 247, 251, 0.42) 0%, rgba(230, 234, 244, 0.52) 100%);
+}
+
+.pcs-hero-bg-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: radial-gradient(circle at 50% 50%, #0b0e36 0%, #05061a 100%);
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.pcs-hero-initial-brand {
+  position: absolute;
+  top: clamp(18px, 2.8vh, 30px);
+  left: clamp(20px, 3.6vw, 56px);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.pcs-hero-initial-brand img {
+  height: clamp(28px, 3vw, 42px);
+  width: auto;
+  display: block;
+}
+
+/* =========================================================
+   TAGLINE + SINGLE-LINE DIGITAL INNOVATION HEADING
+   ========================================================= */
+.pcs-hero-heading-group {
+  position: absolute;
+  top: clamp(78px, 11vh, 138px);
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: min(2320px, calc(100% - 40px));
+  text-align: center;
+  z-index: 4;
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.pcs-hero-tagline {
+  margin: 0 0 clamp(14px, 2vh, 24px) 0;
+  padding: 0;
+  font-family: "WF Visual Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: clamp(11px, 0.92vw, 15px);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: #101166;
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.pcs-hero-giant-title {
+  margin: 0;
+  padding: 0;
+  font-family: "WF Visual Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #0b0e2e;
+  letter-spacing: -0.042em;
+  line-height: 0.92;
+  font-size: clamp(2.15rem, 8.1vw, 12.6rem);
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.22em;
+  white-space: nowrap;
+  user-select: none;
+  will-change: transform, opacity;
+}
+
+.pcs-giant-word--pcs {
+  background: linear-gradient(135deg, #0b0d38 0%, #241975 55%, #5c2da8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pcs-giant-word--bottom {
+  color: #0a0d2d;
+}
+
+/* =========================================================
+   CENTRAL FLOATING 3D PCS LOGO SCULPTURE
+   Outer = GSAP ScrollTrigger, Middle = Entrance, Inner = CSS Float
+   ========================================================= */
+.pcs-hero-brand-mark {
+  position: absolute;
+  top: clamp(296px, 34.8vh, 430px);
+  left: 50%;
+  width: clamp(320px, 38.8vw, 680px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform, opacity;
+  perspective: 1200px;
+}
+
+.pcs-hero-logo-enter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.pcs-hero-logo-glow {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 124%;
+  height: 124%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(130, 82, 224, 0.24) 0%,
+    rgba(22, 24, 108, 0.12) 40%,
+    rgba(130, 82, 224, 0) 70%
+  );
+  filter: blur(30px);
+  animation: pcsGlowBreathe 6.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pcs-hero-logo-float {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  transform-style: preserve-3d;
+  animation: pcsSculptureFloat 6.5s ease-in-out infinite;
+  will-change: transform;
+  z-index: 2;
+}
+
+.pcs-hero-logo-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pcs-hero-brand-emblem {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter:
+    drop-shadow(0 30px 38px rgba(12, 14, 52, 0.23))
+    drop-shadow(0 10px 20px rgba(108, 60, 198, 0.2));
+}
+
+.pcs-hero-logo-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  overflow: hidden;
+  z-index: 3;
+}
+
+.pcs-hero-logo-sheen::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -95%;
+  width: 68%;
+  height: 160%;
+  transform: skewX(-24deg);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.18) 38%,
+    rgba(255, 255, 255, 0.56) 50%,
+    rgba(218, 196, 255, 0.24) 64%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: pcsLogoLightSweep 7.6s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+.pcs-hero-logo-shadow {
+  width: 64%;
+  height: clamp(16px, 2.2vh, 28px);
+  margin-top: clamp(4px, 1vh, 14px);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(16, 18, 68, 0.34) 0%,
+    rgba(104, 62, 190, 0.14) 45%,
+    rgba(16, 18, 68, 0) 74%
+  );
+  filter: blur(9px);
+  animation: pcsShadowPulse 6.5s ease-in-out infinite;
+  will-change: transform, opacity;
+  z-index: 1;
+}
+
+@keyframes pcsSculptureFloat {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotateX(1.8deg) rotateY(-2.4deg) rotateZ(-0.5deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotateX(-1.5deg) rotateY(2.2deg) rotateZ(0.6deg);
+  }
+}
+
+@keyframes pcsShadowPulse {
+  0%, 100% {
+    transform: scaleX(1.04) scaleY(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scaleX(0.86) scaleY(0.82);
+    opacity: 0.24;
+  }
+}
+
+@keyframes pcsGlowBreathe {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes pcsLogoLightSweep {
+  0% {
+    transform: translateX(0) skewX(-24deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  42% {
+    transform: translateX(410%) skewX(-24deg);
+    opacity: 0.85;
+  }
+  52%, 100% {
+    transform: translateX(410%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+/* Left description & CTAs */
+.pcs-hero-left {
+  position: absolute;
+  left: clamp(24px, 3.6vw, 60px);
+  bottom: clamp(26px, 4.8vh, 54px);
+  max-width: min(390px, 28vw);
+  text-align: left;
+  z-index: 6;
+  will-change: transform, opacity;
+}
+
+.pcs-hero-left-enter {
+  will-change: transform, opacity;
+}
+
+.pcs-hero-description {
+  font-family: "WF Visual Sans", sans-serif;
+  font-size: clamp(0.9rem, 1.05vw, 1.12rem);
+  line-height: 1.52;
+  color: #2f334a;
+  margin: 0 0 18px 0;
+  font-weight: 400;
+}
+
+.banner-buttons,
+.pcs-hero-buttons {
+  margin-top: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 18px;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Subtle bottom-center scroll cue */
+.pcs-hero-scroll-cue {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: fit-content;
+  bottom: clamp(12px, 1.8vh, 22px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.pcs-hero-scroll-line {
+  width: 1px;
+  height: 22px;
+  background: linear-gradient(180deg, rgba(16, 17, 102, 0), rgba(16, 17, 102, 0.52));
+  position: relative;
+  overflow: hidden;
+}
+
+.pcs-hero-scroll-line::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #7c4ed6);
+  animation: pcsScrollPulse 1.9s ease-in-out infinite;
+}
+
+@keyframes pcsScrollPulse {
+  0% { transform: translateY(0); opacity: 0; }
+  35% { opacity: 1; }
+  100% { transform: translateY(200%); opacity: 0; }
+}
+
+.pcs-hero-scroll-text {
+  font-family: "WF Visual Sans", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(16, 17, 102, 0.58);
+  font-weight: 500;
+}
+
+/* =========================================================
+   EXPANDING VIDEO STAGE (DESKTOP / LAPTOP / TABLET)
+   ========================================================= */
+.pcs-hero-video-scaler {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  z-index: 8;
+  transform-origin: center center;
+  will-change: transform, clip-path;
+  cursor: pointer;
+}
+
+.pcs-hero-video-enter {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #07092b;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.pcs-hero-video-el {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 1;
+}
+
+.pcs-hero-video-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 14, 72, 0.58) 0%,
+    rgba(16, 17, 102, 0.36) 52%,
+    rgba(116, 9, 68, 0.42) 100%
+  );
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.pcs-hero-video-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(6, 8, 32, 0.42) 0%, rgba(6, 8, 32, 0.08) 38%, rgba(6, 8, 32, 0.62) 100%),
+    radial-gradient(circle at 50% 50%, transparent 45%, rgba(6, 8, 32, 0.45) 100%);
+  pointer-events: none;
+}
+
+.pcs-hero-video-ui {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: clamp(28px, 4.4vh, 58px) clamp(32px, 4.4vw, 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.pcs-hero-video-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.pcs-hero-video-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 32px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  color: #ffffff;
+  font-family: "WF Visual Sans", sans-serif;
+  font-size: clamp(24px, 2.4vw, 38px);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.pcs-hero-live-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ff2e86;
+  box-shadow: 0 0 0 8px rgba(255, 46, 134, 0.25);
+  flex-shrink: 0;
+}
+
+.pcs-hero-video-preview-tag {
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: rgba(6, 8, 32, 0.55);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: "WF Visual Sans", sans-serif;
+  font-size: clamp(20px, 1.9vw, 30px);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pcs-hero-video-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.pcs-hero-video-brand {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.pcs-hero-video-brand img {
+  width: clamp(68px, 6.2vw, 96px);
+  height: clamp(68px, 6.2vw, 96px);
+  object-fit: contain;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  padding: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.pcs-hero-video-title {
+  margin: 0;
+  color: #ffffff;
+  font-family: "WF Visual Sans", sans-serif;
+  font-size: clamp(34px, 3.6vw, 58px);
+  font-weight: 600;
+  line-height: 1.08;
+}
+
+.pcs-hero-video-sub {
+  margin: 8px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: "WF Visual Sans", sans-serif;
+  font-size: clamp(22px, 2.2vw, 34px);
+  font-weight: 400;
+}
+
+.pcs-hero-video-play {
+  width: clamp(92px, 8.8vw, 132px);
+  height: clamp(92px, 8.8vw, 132px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #101166;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.pcs-hero-video-play svg {
+  width: 38%;
+  height: 38%;
+  margin-left: 6%;
+}
+
+/* =========================================================
+   NEXT HOMEPAGE SECTIONS (100% preserved)
+   ========================================================= */
 .next-section,
 section.next-section {
   position: relative;
@@ -230,175 +698,578 @@ section.next-section {
   background-color: #fff;
 }
 
-/* ----------------------------- */
-/* 📱 RESPONSIVE BREAKPOINTS     */
-/* ----------------------------- */
+/* =========================================================
+   DESKTOP / LAPTOP / TABLET BREAKPOINTS (768px → 2560px+)
+   ========================================================= */
 
-/* Small devices (≥ 480px) */
-@media (min-width: 300px) {
-  
-  .banner {
-    padding-top: 80px;
+/* Ultra-wide & large desktop (≥ 1920px) */
+@media (min-width: 1920px) {
+  .pcs-hero-heading-group {
+    top: clamp(92px, 11vh, 152px);
   }
 
-  .banner-content {
-    padding: 0 24px;
-  }
-.homebanner-title{
-  font-size: 44px;
-}
-  .btn-primaryhome {
-    font-size: 1rem;
-  }
-}
-
-/* Tablets (≥ 768px) */
-@media (min-width: 768px) {
-  .banner {
-    padding-top: 90px;  /* header height on tablet */
+  .pcs-hero-tagline {
+    font-size: clamp(14px, 0.82vw, 18px);
+    margin-bottom: clamp(16px, 2vh, 26px);
   }
 
-  .banner-content {
-    padding: 0 32px;
+  .pcs-hero-giant-title {
+    font-size: clamp(8.6rem, 7.9vw, 13rem);
   }
 
-  .homebanner-title {
-    font-size: 54px;
-    line-height: 1.3;
+  .pcs-hero-brand-mark {
+    top: clamp(384px, 36.2vh, 528px);
+    width: clamp(620px, 32.8vw, 840px);
   }
 
-  .banner-subtitle {
-    font-size: 1rem;
+  .pcs-hero-left {
+    max-width: 470px;
   }
 
-  .banner-buttons {
-    flex-direction: row;   /* side-by-side buttons */
-    gap: 24px;
-  }
-
- 
-}
-
-/* Laptops / small desktops (≥ 1024px) */
-@media (min-width: 1024px) {
-  .banner {
-    padding-top: 100px;
-  }
-
-  .banner-content {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 0 40px;
-  }
-
-  .homebanner-title {
-    font-size:74px;
-  }
-
-  .banner-subtitle {
-    font-size: 1.05rem;
-  }
-
-
-
-  .icon-circle {
-    width: 37px;
-    height: 37px;
+  .pcs-hero-description {
+    font-size: 1.18rem;
   }
 }
 
-@media (max-width: 480px) {
-
-
-
-
-/* hero wrapper should match banner height for proper scroll spacing */
-  .hero-wrapper {
-    min-height: 45vh;
+/* Large laptop / mid desktop (1441px–1919px, e.g. 1600px) */
+@media (min-width: 1441px) and (max-width: 1919px) {
+  .pcs-hero-heading-group {
+    top: clamp(78px, 10.5vh, 120px);
   }
 
-  /* buttons */
-  .banner-buttons {
-    display: flex;
-    flex-direction: row;
-    gap: 14px;
-    margin-top: 20px;
-    align-items: center;
-    justify-content: center;
+  .pcs-hero-brand-mark {
+    top: clamp(310px, 35.5vh, 430px);
+    width: clamp(500px, 34vw, 620px);
   }
 
-     .btn-primaryhome {
-        font-size: 1rem;
-        padding: 12px 16px 12px 16px;
-    }
+  .pcs-hero-left {
+    max-width: 410px;
+  }
+}
 
-  .icon-circle {
-    width: 26px;
-    height: 26px;
+/* Standard laptop height (1025px–1440px wide, ≤ 780px tall, e.g. 1100, 1280, 1366×768) */
+@media (min-width: 1025px) and (max-height: 780px) {
+  .pcs-hero-heading-group {
+    top: clamp(64px, 9vh, 90px);
   }
 
-  .btn-link {
-    font-size:15px;
+  .pcs-hero-tagline {
+    font-size: 11px;
+    margin-bottom: 12px;
+    letter-spacing: 0.25em;
   }
 
-  /* ✅ BANNER 45% HEIGHT ON MOBILE */
-  .banner {
-    position: fixed;
-    height: 45vh;
-    padding-top: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 0;
+  .pcs-hero-giant-title {
+    font-size: clamp(3.4rem, 7.6vw, 7.2rem);
   }
 
-  /* video 45% height */
-  .bg-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 45vh;
-    object-fit: cover;
-    z-index: 0;
+  .pcs-hero-brand-mark {
+    top: 34vh;
+    width: clamp(340px, 30.5vw, 440px);
   }
 
-  .white-overlay {
-    height: 45vh;
-    z-index: 1;
+  .pcs-hero-left {
+    max-width: min(360px, 28vw);
   }
 
-  .banner-content {
-    height: 45vh;
+  .pcs-hero-scroll-cue {
+    display: none;
+  }
+}
+
+/* Compact laptops (1025px–1180px wide, any height) */
+@media (min-width: 1025px) and (max-width: 1180px) {
+  .pcs-hero-brand-mark {
+    width: clamp(330px, 32vw, 400px);
+  }
+
+  .pcs-hero-left {
+    max-width: 300px;
+    left: 28px;
+  }
+
+  .pcs-hero-description {
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablet Portrait & Small Laptop (768px–1024px: covers 768, 820, 912, 1024) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .pcs-hero-heading-group {
+    top: clamp(86px, 10.5vh, 132px);
+    width: calc(100% - 36px);
+  }
+
+  .pcs-hero-tagline {
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    margin-bottom: 14px;
+  }
+
+  .pcs-hero-giant-title {
+    font-size: clamp(3.1rem, 8vw, 5.4rem);
+  }
+
+  .pcs-hero-brand-mark {
+    top: 29.5vh;
+    width: clamp(350px, 49vw, 445px);
+  }
+
+  .pcs-hero-left {
+    max-width: 44vw;
+    left: 28px;
+    bottom: 32px;
+  }
+
+  .pcs-hero-scroll-cue {
+    display: none;
+  }
+}
+
+/* Tablet & Small Laptop Landscape (768px–1024px wide, ≤ 780px tall, e.g. 1024×768) */
+@media (min-width: 768px) and (max-width: 1024px) and (max-height: 780px) {
+  .pcs-hero-heading-group {
+    top: 66px;
+  }
+
+  .pcs-hero-tagline {
+    font-size: 10px;
+    margin-bottom: 10px;
+  }
+
+  .pcs-hero-giant-title {
+    font-size: 7.7vw;
+  }
+
+  .pcs-hero-brand-mark {
+    top: 31vh;
+    width: clamp(290px, 34vw, 350px);
+  }
+
+  .pcs-hero-left {
+    max-width: 285px;
+    left: 24px;
+    bottom: 24px;
+  }
+
+  .pcs-hero-description {
+    font-size: 0.88rem;
+  }
+}
+
+/* Short tablet landscape (e.g. 768–1024px wide, ≤ 600px tall) */
+@media (min-width: 768px) and (max-width: 1024px) and (max-height: 600px) {
+  .pcs-hero-heading-group {
+    top: 42px;
+  }
+
+  .pcs-hero-giant-title {
+    font-size: 6.4vw;
+  }
+
+  .pcs-hero-brand-mark {
+    top: 30vh;
+    width: 220px;
+  }
+}
+
+/* =========================================================
+   MOBILE STATIC VERTICAL FLEXBOX LAYOUT (≤ 767px)
+   Covers 320, 340, 360, 375, 390, 414, 430, 480, 600px.
+   Zero hero animations, zero pinning, zero absolute overlap.
+   Exact content order:
+     1. PCS SOFTWARE SOLUTIONS tagline
+     2. DIGITAL INNOVATION heading
+     3. Large central PCS 3D logo
+     4. Description
+     5. Let's Discuss button
+     6. Learn Something link
+     7. Centered PCS video preview
+   ========================================================= */
+@media (max-width: 767px) {
+  .pcs-hero-pin {
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+    padding: calc(88px + env(safe-area-inset-top, 0px)) 18px calc(42px + env(safe-area-inset-bottom, 0px));
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: flex-start;
     text-align: center;
-    padding-top: 60px;
-    /* padding-bottom: 30px; */
-    z-index: 2;
+    gap: 0;
   }
 
-  /* title */
-  .homebanner-title {
-    font-size: 28px;
-    line-height: 1.2;
+  /* Kill all hero animations, dimming, glow pulse & light sweep on mobile */
+  .pcs-hero-logo-float,
+  .pcs-hero-logo-glow,
+  .pcs-hero-logo-shadow,
+  .pcs-hero-logo-sheen::after,
+  .pcs-hero-scroll-line::after {
+    animation: none !important;
   }
-}
 
+  .pcs-hero-logo-sheen,
+  .pcs-hero-bg-dim,
+  .pcs-hero-initial-brand,
+  .pcs-hero-scroll-cue {
+    display: none !important;
+  }
 
-@media (max-width: 480px) {
+  /* Reset all animated containers to natural static flow */
+  .pcs-hero-heading-group,
+  .pcs-hero-brand-mark,
+  .pcs-hero-left,
+  .pcs-hero-video-scaler {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+  }
 
-  .banner-buttons {
+  .pcs-hero-tagline,
+  .pcs-hero-giant-title,
+  .pcs-hero-logo-enter,
+  .pcs-hero-left-enter,
+  .pcs-hero-video-enter {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* 1 & 2: Tagline + DIGITAL INNOVATION */
+  .pcs-hero-heading-group {
+    order: 1;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+
+  .pcs-hero-tagline {
+    font-size: clamp(9.5px, 2.5vw, 12px);
+    letter-spacing: 0.2em;
+    white-space: normal;
+    line-height: 1.4;
+    margin: 0 auto 10px;
+  }
+
+  .pcs-hero-giant-title {
+    font-size: clamp(1.9rem, 7.8vw, 3.6rem);
+    letter-spacing: -0.04em;
+    line-height: 0.94;
+    gap: 0.2em;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  /* 3: Large Central 3D PCS Logo (static) */
+  .pcs-hero-brand-mark {
+    order: 2;
+    width: clamp(188px, 54vw, 285px);
+    margin: clamp(20px, 5vw, 30px) auto clamp(16px, 4vw, 24px);
+    perspective: none;
+  }
+
+  .pcs-hero-logo-float {
+    transform: none !important;
+  }
+
+  .pcs-hero-logo-shadow {
+    width: 62%;
+    height: 12px;
+    margin-top: 4px;
+    opacity: 0.34;
+    transform: none !important;
+  }
+
+  /* 4, 5 & 6: Description + stacked Let's Discuss + Learn Something */
+  .pcs-hero-left {
+    order: 3;
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .pcs-hero-description {
+    font-size: clamp(0.88rem, 3.4vw, 1rem);
+    line-height: 1.5;
+    margin: 0 auto 18px;
+    max-width: 40ch;
+  }
+
+  .pcs-hero-buttons {
     display: flex;
-    flex-direction: column !important;   /* vertical stack */
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 12px;
   }
 
-  .btn-link {
-    order: -1;   /* 🔥 link first */
+  .btn-primaryhome {
+    padding: 6px 22px 6px 6px;
+    font-size: 0.92rem;
+    gap: 10px;
+    min-height: 46px;
   }
 
+  .icon-circle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .btn-link {
+    font-size: 0.92rem;
+    padding: 6px 10px;
+  }
+
+  /* 7: Centered PCS Video Preview below CTAs */
+  .pcs-hero-video-scaler {
+    order: 4;
+    width: 100%;
+    max-width: 460px;
+    height: auto !important;
+    aspect-ratio: 16 / 10;
+    margin: clamp(24px, 6vw, 34px) auto 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #07092b;
+    box-shadow: 0 18px 40px rgba(10, 12, 48, 0.22);
+    cursor: default;
+  }
+
+  .pcs-hero-video-enter {
+    width: 100%;
+    height: 100%;
+  }
+
+  .pcs-hero-video-ui {
+    top: 0 !important;
+    bottom: 0 !important;
+    opacity: 1 !important;
+    padding: 14px 16px;
+  }
+
+  .pcs-hero-video-pill {
+    padding: 6px 12px;
+    font-size: 11px;
+    gap: 7px;
+    border-width: 1px;
+  }
+
+  .pcs-hero-live-dot {
+    width: 7px;
+    height: 7px;
+    box-shadow: 0 0 0 3px rgba(255, 46, 134, 0.25);
+  }
+
+  .pcs-hero-video-preview-tag {
+    padding: 5px 10px;
+    font-size: 9px;
+    border-width: 1px;
+  }
+
+  .pcs-hero-video-brand {
+    gap: 10px;
+    text-align: left;
+  }
+
+  .pcs-hero-video-brand img {
+    width: 30px;
+    height: 30px;
+    padding: 3px;
+  }
+
+  .pcs-hero-video-title {
+    font-size: 14px;
+    line-height: 1.15;
+  }
+
+  .pcs-hero-video-sub {
+    font-size: 10px;
+    margin-top: 2px;
+  }
+
+  .pcs-hero-video-play {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* Wide mobile / small tablet (560px–767px, e.g. 600px) */
+@media (min-width: 560px) and (max-width: 767px) {
+  .pcs-hero-pin {
+    padding-top: calc(100px + env(safe-area-inset-top, 0px));
+    padding-inline: 28px;
+  }
+
+  .pcs-hero-giant-title {
+    font-size: clamp(2.65rem, 7.8vw, 3.6rem);
+  }
+
+  .pcs-hero-brand-mark {
+    width: clamp(240px, 42vw, 290px);
+  }
+
+  .pcs-hero-video-scaler {
+    max-width: 500px;
+  }
+}
+
+/* Narrow mobile two-line fallback (≤ 440px: 320, 340, 360, 375, 390, 414, 430px) */
+@media (max-width: 440px) {
+  .pcs-hero-pin {
+    padding-inline: 14px;
+  }
+
+  .pcs-hero-giant-title {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    white-space: normal;
+    gap: 0.02em;
+    font-size: clamp(2.35rem, 12.6vw, 3.2rem);
+    line-height: 0.9;
+  }
+
+  .pcs-giant-word--bottom {
+    font-size: 0.88em;
+  }
+}
+
+/* Extra-small mobile phones (320px–359px, e.g. 320px, 340px) */
+@media (max-width: 359px) {
+  .pcs-hero-pin {
+    padding-top: calc(78px + env(safe-area-inset-top, 0px));
+    padding-inline: 12px;
+    padding-bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .pcs-hero-tagline {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    margin-bottom: 8px;
+  }
+
+  .pcs-hero-giant-title {
+    font-size: clamp(2.05rem, 12vw, 2.5rem);
+  }
+
+  .pcs-hero-brand-mark {
+    width: 176px;
+    margin: 16px auto 12px;
+  }
+
+  .pcs-hero-description {
+    font-size: 0.84rem;
+    margin-bottom: 14px;
+  }
+
+  .pcs-hero-video-scaler {
+    margin-top: 20px;
+    border-radius: 14px;
+  }
+
+  .pcs-hero-video-ui {
+    padding: 10px 12px;
+  }
+
+  .pcs-hero-video-title {
+    font-size: 12px;
+  }
+
+  .pcs-hero-video-sub {
+    font-size: 9px;
+  }
+
+  .pcs-hero-video-play {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Mobile landscape orientation */
+@media (max-width: 767px) and (max-height: 500px) and (orientation: landscape) {
+  .pcs-hero-pin {
+    padding-top: 72px;
+  }
+
+  .pcs-hero-brand-mark {
+    width: 150px;
+    margin: 14px auto;
+  }
+
+  .pcs-hero-video-scaler {
+    max-width: 380px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION FALLBACK (Desktop/tablet accessible static layout)
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .pcs-hero-logo-float,
+  .pcs-hero-logo-glow,
+  .pcs-hero-logo-shadow,
+  .pcs-hero-logo-sheen::after,
+  .pcs-hero-scroll-line::after {
+    animation: none !important;
+  }
+
+  .pcs-hero-logo-sheen,
+  .pcs-hero-initial-brand,
+  .pcs-hero-scroll-cue,
+  .pcs-hero-bg-dim {
+    display: none;
+  }
+
+  .pcs-hero-pin {
+    height: auto;
+    min-height: 100vh;
+    padding: 120px 24px 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  .pcs-hero-heading-group,
+  .pcs-hero-brand-mark,
+  .pcs-hero-left {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    transform: none;
+    max-width: 1100px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .pcs-hero-brand-mark {
+    width: min(380px, 70vw);
+  }
+
+  .pcs-hero-buttons {
+    justify-content: center;
+  }
+
+  .pcs-hero-video-scaler {
+    position: relative;
+    inset: auto;
+    width: min(100%, 1080px);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    cursor: default;
+  }
+
+  .pcs-hero-video-ui {
+    display: none;
+  }
 }

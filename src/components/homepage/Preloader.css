@@ -1,0 +1,181 @@
+/* =========================================================
+   PCS SOFTWARE SOLUTIONS – BRANDED PRELOADER & SPLIT REVEAL
+   Full-viewport deep-navy/purple loading screen with centered logo,
+   thin left-to-right white progress line, and simultaneous horizontal
+   center split-screen opening transition.
+   ========================================================= */
+.pcs-preloader {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+/* Split overlay panels meeting seamlessly at exact vertical center (50%) */
+.pcs-preloader-panel {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: calc(50vh + 1px);
+  height: calc(50svh + 1px);
+  overflow: hidden;
+  pointer-events: auto;
+  z-index: 1;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.pcs-preloader-panel--top {
+  top: 0;
+}
+
+.pcs-preloader-panel--bottom {
+  bottom: 0;
+}
+
+/* Full-viewport shared gradient surface inside each half -> zero center seam */
+.pcs-preloader-panel-surface {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  background: radial-gradient(
+    circle at 50% 44%,
+    #191c6e 0%,
+    #0e104d 48%,
+    #070828 100%
+  );
+}
+
+.pcs-preloader-panel-surface--top {
+  top: 0;
+}
+
+.pcs-preloader-panel-surface--bottom {
+  bottom: 0;
+}
+
+.pcs-preloader-glow {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  width: min(560px, 85vw);
+  height: min(560px, 85vw);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(138, 92, 232, 0.24) 0%,
+    rgba(255, 0, 110, 0.08) 42%,
+    rgba(7, 8, 40, 0) 72%
+  );
+  filter: blur(42px);
+  pointer-events: none;
+}
+
+/* Subtle horizontal parting hairline right at the center split */
+.pcs-preloader-seam {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  transform: translateY(-50%) scaleX(0);
+  transform-origin: center center;
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(138, 92, 232, 0) 0%,
+    rgba(167, 139, 250, 0.85) 28%,
+    rgba(255, 255, 255, 0.92) 50%,
+    rgba(167, 139, 250, 0.85) 72%,
+    rgba(138, 92, 232, 0) 100%
+  );
+  box-shadow: 0 0 14px rgba(167, 139, 250, 0.55);
+}
+
+.pcs-preloader-inner {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(28px, 4.4vh, 42px);
+  padding: 0 24px;
+  will-change: transform, opacity;
+}
+
+.pcs-preloader-logo-wrap {
+  width: clamp(132px, 15vw, 200px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pcsPreloaderBreath 2.4s ease-in-out infinite;
+}
+
+.pcs-preloader-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter:
+    drop-shadow(0 20px 38px rgba(0, 0, 0, 0.45))
+    drop-shadow(0 0 28px rgba(146, 98, 240, 0.3));
+}
+
+.pcs-preloader-track {
+  position: relative;
+  width: clamp(160px, 24vw, 260px);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.pcs-preloader-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0%, #ffffff 100%);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.55);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+@keyframes pcsPreloaderBreath {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.025);
+  }
+}
+
+@media (max-width: 480px) {
+  .pcs-preloader-logo-wrap {
+    width: clamp(118px, 34vw, 150px);
+  }
+
+  .pcs-preloader-track {
+    width: clamp(150px, 52vw, 210px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcs-preloader-logo-wrap {
+    animation: none;
+  }
+}

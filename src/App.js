@@ -1,10 +1,13 @@
-import React, { useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
 
 import Banner from "./components/homepage/banner";
 import Header from "./components/homepage/header";
+import Preloader from "./components/homepage/Preloader";
 import AboutBanner from "./components/aboutpage/aboutbanner";
 import Footer from "./components/homepage/footer";
 import TrainingHomeBanner from "./pcstraining/homepage/banner";
@@ -30,7 +33,8 @@ import BlogDetails from "./blog/blogdetailsh";
 import CreateBlog from "./blog/createblog";
 import NotFound404 from "./components/NotFound404/NotFound404";
 import Lenis from "@studio-freight/lenis";
-const words = ["build", "learn"]; // 🔁 cycle panna words
+gsap.registerPlugin(ScrollTrigger);
+
 /* 🔥 Layout WITH Header & Footer */
 const MainLayout = ({ children }) => {
   return (
@@ -43,25 +47,42 @@ const MainLayout = ({ children }) => {
 };
 
 function App() {
+  const [heroRevealReady, setHeroRevealReady] = useState(false);
 
-useEffect(() => {
-  const lenis = new Lenis({
-    duration: 1.2,
-    lerp: 0.08
-  });
+  const handlePreloaderReveal = useCallback(() => {
+    setHeroRevealReady(true);
+  }, []);
 
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
-  }
+  useEffect(() => {
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  requestAnimationFrame(raf);
+    const lenis = new Lenis({
+      duration: prefersReducedMotion ? 0.01 : 1.15,
+      lerp: prefersReducedMotion ? 1 : 0.085,
+      smoothWheel: !prefersReducedMotion,
+    });
 
-  return () => lenis.destroy();
-}, []);
+    lenis.on("scroll", ScrollTrigger.update);
+
+    const onTick = (time) => {
+      lenis.raf(time * 1000);
+    };
+
+    gsap.ticker.add(onTick);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(onTick);
+      lenis.off("scroll", ScrollTrigger.update);
+      lenis.destroy();
+    };
+  }, []);
 
   return (
     <Router>
+      <Preloader onReadyToReveal={handlePreloaderReveal} />
       <ScrollToTop />
 
       <Routes>
@@ -70,7 +91,7 @@ useEffect(() => {
           path="/"
           element={
             <MainLayout>
-              <Banner />
+              <Banner revealReady={heroRevealReady} />
             </MainLayout>
           }
         />
