@@ -56,32 +56,6 @@ function getStackWord(service) {
   return (service.title || "").replace(/[&]/g, "").trim().toUpperCase();
 }
 
-// Organic hand-drawn thin oval framing "sync."
-const SYNC_OVAL_PATH =
-  "M 18 4 C 52 -1, 108 1, 117 17 C 125 32, 96 44, 58 43 C 20 42, -2 32, 3 16 C 7 5, 38 1, 86 3";
-
-const TaglineBlock = ({ ovalPathRef, taglineRef }) => (
-  <div ref={taglineRef} className="strategic-tagline-wrap">
-    <p className="strategic-tagline">
-      <span className="strategic-tagline-line">Each essential.</span>
-      <span className="strategic-tagline-line">
-        Each in{" "}
-        <span className="strategic-sync-wrap">
-          sync.
-          <svg
-            className="strategic-sync-oval"
-            viewBox="0 0 120 46"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path ref={ovalPathRef} d={SYNC_OVAL_PATH} />
-          </svg>
-        </span>
-      </span>
-    </p>
-  </div>
-);
-
 export default function StrategicSection({ services = DEFAULT_SERVICES }) {
   const navigate = useNavigate();
   const sectionRef = useRef(null);
@@ -89,8 +63,6 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
   const wordRefs = useRef([]);
   const wordHighlightRefs = useRef([]);
   const cardRefs = useRef([]);
-  const taglineRef = useRef(null);
-  const ovalPathRef = useRef(null);
 
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
@@ -139,7 +111,6 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
     }
 
     const mm = gsap.matchMedia();
-    let ovalIntroTween = null;
 
     const buildTimeline = (scrollDistance, isMobile) => {
       const ctx = gsap.context(() => {
@@ -148,44 +119,14 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
           .slice(0, pillars.length)
           .filter(Boolean);
         const cards = cardRefs.current.slice(0, pillars.length).filter(Boolean);
-        const taglineEl = taglineRef.current;
-        const ovalPath = ovalPathRef.current;
 
-        // Measure exact SVG oval path length & draw once as section enters viewport
-        let ovalLength = 300;
-        if (ovalPath && typeof ovalPath.getTotalLength === "function") {
-          ovalLength = ovalPath.getTotalLength();
-          gsap.set(ovalPath, {
-            strokeDasharray: ovalLength,
-            strokeDashoffset: ovalLength,
-            opacity: 1,
-          });
-
-          ScrollTrigger.create({
-            trigger: sectionRef.current,
-            start: "top 85%",
-            once: true,
-            onEnter: () => {
-              ovalIntroTween = gsap.to(ovalPath, {
-                strokeDashoffset: 0,
-                duration: 0.8,
-                ease: "power2.out",
-              });
-            },
-          });
-        }
-
-        // Opening frame matches reference Frame 1:
-        // All 4 service titles AND tagline start at full bright white
+        // Opening frame: all 4 service titles start at full bright white
         gsap.set(words, { opacity: 1, force3D: true });
         gsap.set(highlights, {
           scaleX: 0,
           transformOrigin: "left center",
           force3D: true,
         });
-        if (taglineEl) {
-          gsap.set(taglineEl, { opacity: 1, force3D: true });
-        }
 
         const getStartY = (card) =>
           Math.max(
@@ -226,23 +167,16 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
           },
         });
 
-        // Brief opening hold showing all 4 titles + tagline in pure bright white
+        // Brief opening hold showing all 4 titles in pure bright white
         tl.to({}, { duration: FIRST_START }, 0);
 
-        // While Card 1 travels bottom -> top, all other titles + tagline (with oval)
+        // While Card 1 travels bottom -> top, all other titles
         // fade slowly & linearly from 1 -> 0.22 (exact Brikken+Co fade curve)
         const nonFirstWords = words.slice(1);
         if (nonFirstWords.length > 0) {
           tl.to(
             nonFirstWords,
             { opacity: DIM_OPACITY, duration: 1.95, ease: "none" },
-            FIRST_START
-          );
-        }
-        if (taglineEl) {
-          tl.to(
-            taglineEl,
-            { opacity: DIM_OPACITY, duration: 1.85, ease: "none" },
             FIRST_START
           );
         }
@@ -305,8 +239,8 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
           }
         });
 
-        // Finale: As final card clears center/top, all earlier titles + tagline
-        // slowly fade back IN together (0.22 -> 1), mirroring Frame 1
+        // Finale: As final card clears center/top, all earlier titles
+        // slowly fade back IN together (0.22 -> 1), mirroring the opening frame
         const lastStart = FIRST_START + (cards.length - 1) * STAGE_STEP;
         const finaleStart = lastStart + CARD_DUR - 0.5;
         const nonLastWords = words.slice(0, -1);
@@ -318,20 +252,12 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
             finaleStart
           );
         }
-        if (taglineEl) {
-          tl.to(
-            taglineEl,
-            { opacity: 1, duration: 1.45, ease: "none" },
-            finaleStart
-          );
-        }
 
         // Comfortable breathing hold before releasing pin naturally
         tl.to({}, { duration: 0.7 }, finaleStart + 1.45);
       }, sectionRef);
 
       return () => {
-        if (ovalIntroTween) ovalIntroTween.kill();
         ctx.revert();
       };
     };
@@ -345,7 +271,6 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
     mm.add("(max-width: 900px)", () => buildTimeline(mobileScroll, true));
 
     return () => {
-      if (ovalIntroTween) ovalIntroTween.kill();
       mm.revert();
     };
   }, [prefersReducedMotion, pillars]);
@@ -371,7 +296,6 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
                   </h2>
                 ))}
               </div>
-              <TaglineBlock />
             </div>
           </div>
 
@@ -436,8 +360,6 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
               </div>
             ))}
           </div>
-
-          <TaglineBlock taglineRef={taglineRef} ovalPathRef={ovalPathRef} />
         </div>
 
         {/* Scroll-driven service cards gliding bottom -> top (RIGHT -> LEFT -> RIGHT -> LEFT) */}
