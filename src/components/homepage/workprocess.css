@@ -1,370 +1,751 @@
-:root {
-  --playfair-fonts: "Playfair Display", serif;
-}
+/* =========================================================
+   PCS SOFTWARE SOLUTIONS — OUR WORK PROCESS
+   Refined Lusion-inspired 4-card tall portrait 3D flip deck
+   - Dedicated upper heading zone (zero card overlap)
+   - Detailed violet blueprint card backs with STATIC PCS logo
+   - Rock-solid settled card positions (no floating / wobbling)
+   ========================================================= */
 
-/* ================= SECTION ================= */
-
-.workprocess-section {
-  font-family: "WF Visual Sans" !important;
-  padding: 60px 40px;   
-  display: flex;
-  justify-content: center;
-  text-align: center;
-  
-}
-.work-process-section1 {
-  font-family: "WF Visual Sans" !important;
-  padding: 0px 40px;   
-  display: flex;
-  justify-content: center;
-  text-align: center;
-}
-
-/* ================= TOP SECTION ================= */
-.ourwork-explore-top-section {
-  max-width: 1200px;
-  margin: 0 auto 60px;
-  text-align: center;
-}
-
-.our-works-wrapper {
+.wp-section {
   position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.our-works-bg-image {
-  height: 40px;
-}
-
-.our-works-icon {
-  position: absolute;
-  left: 10px;
-}
-
-.ourwork-icon-svg {
-  width: 18px;
-  height: 18px;
-}
-
-.our-works-text {
-  position: absolute;
-  left: 40px;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.ourwork-main-heading {
+  width: 100%;
+  background: #0b144a;
+  color: #f8fafc;
   font-family: "WF Visual Sans", sans-serif;
-  font-size: 40px;
-  font-weight: 700;
+  overflow: hidden;
+  z-index: 3;
 }
 
-.ourwork-main-heading span {
-  font-family: var(--playfair-fonts);
-  font-style: italic;
-}
-
-/* ================= CARDS AREA ================= */
-.workprocess-scroll-area {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.workprocess-cards-grid {
-  margin: 50px;
+.wp-stage {
   position: relative;
-   height: 300px;
+  width: 100%;
+  height: 100vh;
+  min-height: 620px;
+  overflow: hidden;
 }
 
-/* ================= CARD BASE ================= */
-.workprocess-card {
+/* Deep royal blue / violet atmospheric gradient */
+.wp-bg-gradient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 72% 62% at 20% 16%, rgba(56, 114, 255, 0.4) 0%, transparent 66%),
+    radial-gradient(ellipse 68% 58% at 84% 80%, rgba(124, 58, 237, 0.45) 0%, transparent 68%),
+    linear-gradient(145deg, #09124e 0%, #14238c 46%, #20146b 100%);
+}
+
+.wp-bg-arcs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.wp-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ========= COMPACT CENTERED UPPER HEADING LAYER (ZERO CARD OVERLAP) ========= */
+.wp-header-layer {
   position: absolute;
   top: 0;
-  left: 50%;
-  width: 270px;
-  height: 360px;
-  padding: 32px;
-  background: #FCFCFD;
-  border-radius: 18px;
-  /* box-shadow: 0 20px 40px rgba(0,0,0,0.06); */
-  opacity: 1;
-  transition: transform 2.8s cubic-bezier(0.16, 1, 0.3, 1);
+  left: 0;
+  right: 0;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 104px clamp(20px, 5vw, 64px) 0;
+  text-align: center;
+  pointer-events: none;
 }
 
-/* ===== INITIAL (CENTER STACK) ===== */
-.workprocess-card:nth-child(1){
-  transform: translateX(calc(-50% - 90px));
+.wp-top-tag {
+  margin-bottom: 10px;
+  will-change: transform, opacity;
+}
+
+.wp-top-tag .top-center1 {
+  margin-bottom: 0;
+}
+
+.wp-top-tag .commontag {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(196, 181, 253, 0.5);
+  color: #f8fafc;
+  padding: 5px 16px 5px 12px;
+  font-size: 12.5px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(15, 23, 66, 0.28);
+}
+
+.wp-top-tag .commontag img {
+  filter: brightness(0) invert(1);
+}
+
+.wp-heading {
+  margin: 0;
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.wp-heading-line {
+  display: inline-block;
+  font-family: "WF Visual Sans", sans-serif !important;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: #ffffff;
+  white-space: nowrap;
+  text-shadow: 0 10px 30px rgba(9, 13, 52, 0.36);
+  will-change: transform, opacity;
+}
+
+.wp-heading-line--1 {
+  font-size: clamp(1.55rem, 2.75vw, 2.45rem);
+}
+
+.wp-heading-line--2 {
+  font-size: clamp(1.65rem, 3vw, 2.7rem);
+}
+
+.wp-heading-accent {
+  font-family: "Playfair Display", serif !important;
+  font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(96deg, #7dd3fc 0%, #c4b5fd 52%, #f9a8d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ========= TALL PORTRAIT 3D FLIP CARD DECK ========= */
+.wp-deck-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1650px;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.wp-card-slot {
+  position: absolute;
+  width: 246px;
+  height: 544px;
+  perspective: 1450px;
+  transform-origin: center center;
+  pointer-events: auto;
+  will-change: transform, opacity;
+}
+
+/* Isolated inner wrapper for gentle continuous floating wave AFTER flips finish
+   (never overrides GSAP slot x/y or flipper rotateY transforms!) */
+.wp-card-float {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@keyframes wpCardWaveFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -12px, 0); }
+}
+
+.wp-cards-floating .wp-card-slot:nth-child(1) .wp-card-float {
+  animation: wpCardWaveFloat 4.6s ease-in-out 0s infinite;
+}
+.wp-cards-floating .wp-card-slot:nth-child(2) .wp-card-float {
+  animation: wpCardWaveFloat 5.0s ease-in-out -1.15s infinite;
+}
+.wp-cards-floating .wp-card-slot:nth-child(3) .wp-card-float {
+  animation: wpCardWaveFloat 4.8s ease-in-out -2.3s infinite;
+}
+.wp-cards-floating .wp-card-slot:nth-child(4) .wp-card-float {
+  animation: wpCardWaveFloat 5.2s ease-in-out -3.45s infinite;
+}
+
+.wp-card-flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.wp-card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  box-shadow:
+    0 26px 60px rgba(4, 7, 36, 0.5),
+    0 0 34px rgba(var(--wp-accent), 0.16);
+}
+
+/* --- BACK SIDE: Intricate violet technical artwork + STATIC PCS logo --- */
+.wp-card-face--back {
+  background:
+    radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.42) 0%, transparent 62%),
+    linear-gradient(155deg, #101b66 0%, #1d1e80 50%, #311273 100%);
+  border: 1.5px solid rgba(167, 139, 250, 0.65);
+  box-shadow:
+    0 26px 60px rgba(4, 7, 36, 0.56),
+    inset 0 0 28px rgba(129, 140, 248, 0.24),
+    0 0 26px rgba(var(--wp-accent), 0.26);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wp-back-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
   z-index: 1;
-  min-height: 30px;
-  /* background-color: blue; */
 }
-.workprocess-card:nth-child(2){
-  transform: translateX(calc(-50% - 30px));
-  z-index: 2;
-  min-height: 30px;
-}
-.workprocess-card:nth-child(3){
-  transform: translateX(calc(-50% + 30px));
+
+/* Strictly STATIC central PCS logo housing — ZERO rotation/spinning */
+.wp-back-emblem-wrap {
+  position: relative;
   z-index: 3;
-  min-height: 30px;
-
-}
-.workprocess-card:nth-child(4){
-  transform: translateX(calc(-50% + 90px));
-  z-index: 4;
-  min-height: 30px;
-
+  width: 102px;
+  height: 102px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* ===== FLOWER OPEN (ALL SAME TIME) ===== */
-.cards-open .workprocess-card:nth-child(1){
-  transform: translateX(calc(-60% - 420px));
-}
-.cards-open .workprocess-card:nth-child(2){
-  transform: translateX(calc(-53% - 140px));
-}
-.cards-open .workprocess-card:nth-child(3){
-  transform: translateX(calc(-46% + 140px));
-}
-.cards-open .workprocess-card:nth-child(4){
-  transform: translateX(calc(-40% + 420px));
+.wp-back-halo {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.45) 0%,
+    rgba(56, 189, 248, 0.22) 48%,
+    transparent 74%
+  );
+  filter: blur(12px);
 }
 
-/* ================= CARD CONTENT ================= */
-.workprocess-icon-wrapper {
+.wp-back-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(196, 181, 253, 0.65);
+  box-shadow:
+    0 0 22px rgba(99, 102, 241, 0.42),
+    inset 0 0 14px rgba(56, 189, 248, 0.28);
+}
+
+.wp-back-logo {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  border-radius: 50%;
+  object-fit: contain;
+  display: block;
+  box-shadow:
+    0 0 24px rgba(96, 165, 250, 0.45),
+    0 0 10px rgba(196, 181, 253, 0.35);
+}
+
+/* --- FRONT SIDE: Crisp tall portrait PCS business card --- */
+.wp-card-face--front {
+  transform: rotateY(180deg);
+  background: linear-gradient(170deg, #ffffff 0%, #f3f5ff 100%);
+  border: 1.5px solid rgba(199, 210, 254, 0.94);
+  color: #0b1134;
+  padding: clamp(22px, 2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wp-front-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wp-front-icon {
   width: 48px;
   height: 48px;
-  margin-bottom: 24px;
+  border-radius: 14px;
+  background: rgba(var(--wp-accent), 0.12);
+  border: 1px solid rgba(var(--wp-accent), 0.3);
+  color: #16226b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.workprocess-card-title {
-  font-size: 22px;
-  margin-bottom: 12px;
+.wp-front-num {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #1e2a78;
 }
 
-.workprocess-card-description {
-  font-family: "WF Visual Sans";
-  font-weight: 400;
-  font-size: 14px;
-  line-height: 1.6;
-  color: #666;
-  letter-spacing: 1%;
+.wp-front-content {
+  display: flex;
+  flex-direction: column;
+  margin: auto 0;
+  padding: 18px 0 14px;
 }
 
-/* ================= MOBILE ================= */
-@media (max-width: 1024px) {
-  .workprocess-cards-grid {
-    position: static;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  .workprocess-card {
-    position: relative;
-    transform: none !important;
-    opacity: 1;
-    margin: 0 auto;
-  }
+.wp-front-phase {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--wp-accent-hex);
+  margin-bottom: 6px;
 }
 
-/* ================= TABLET (769px - 1024px) ================= */
-@media (max-width: 1024px) and (min-width: 769px) {
+.wp-front-title {
+  margin: 0;
+  font-family: "WF Visual Sans", sans-serif !important;
+  font-size: clamp(1.12rem, 1.48vw, 1.38rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: #0b1134;
+}
 
-  .animated-text {
-    font-size: 36px;
-    max-width: 700px;
-  }
+.wp-front-divider {
+  width: 100%;
+  height: 1px;
+  margin: 16px 0 16px;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--wp-accent), 0.52) 0%,
+    rgba(148, 163, 184, 0.24) 100%
+  );
+}
 
-  .ourwork-main-heading {
-    font-size: 32px;
-  }
+.wp-front-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
 
-  /* 2x2 Grid layout for tablet */
-  .workprocess-cards-grid {
-    position: static;
-    height: auto;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    max-width: 700px;
-    margin: 0 auto;
-  }
-
-  .workprocess-card {
-    position: relative !important;
-    transform: none !important;
-    left: auto !important;
-    opacity: 1;
-    width: 100%;
-    min-height: 320px;
-    padding: 28px;
-    transition: none;
-  }
-
-  .workprocess-card-title {
-     font-family: "WF Visual Sans";
+.wp-front-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: clamp(0.84rem, 0.96vw, 0.92rem);
   font-weight: 500;
-    font-size: 38px;
+  line-height: 1.36;
+  color: #253052;
+}
+
+.wp-front-check {
+  width: 19px;
+  height: 19px;
+  border-radius: 6px;
+  margin-top: 1px;
+  background: rgba(var(--wp-accent), 0.14);
+  color: #1d2a78;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wp-front-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+.wp-front-step-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(30, 42, 120, 0.55);
+}
+
+.wp-front-num-inv {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(30, 42, 120, 0.62);
+}
+
+/* Bottom scroll progress hairline */
+.wp-hud {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(16px, 2.8vh, 26px);
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.wp-hud-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgba(224, 231, 255, 0.74);
+}
+
+.wp-hud-bar {
+  width: min(260px, 50vw);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.wp-hud-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #7dd3fc 0%, #c084fc 55%, #f472b6 100%);
+}
+
+/* Short laptop height safety (e.g., 1366x680) */
+@media (min-width: 961px) and (max-height: 760px) {
+  .wp-header-layer {
+    padding-top: 92px;
   }
 
-  .workprocess-card-description {
-    font-size: 14px;
+  .wp-top-tag {
+    margin-bottom: 6px;
+  }
+
+  .wp-heading-line--1 {
+    font-size: clamp(1.32rem, 2.25vw, 1.85rem);
+  }
+
+  .wp-heading-line--2 {
+    font-size: clamp(1.42rem, 2.45vw, 2.02rem);
+  }
+
+  .wp-card-face--front {
+    padding: 18px 20px;
+  }
+
+  .wp-front-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+
+  .wp-front-content {
+    padding: 12px 0 8px;
+  }
+
+  .wp-front-title {
+    font-size: 1.24rem;
+  }
+
+  .wp-front-divider {
+    margin: 12px 0;
+  }
+
+  .wp-front-list {
+    gap: 9px;
+  }
+
+  .wp-front-item {
+    font-size: 0.82rem;
+  }
+
+  .wp-front-bottom {
+    padding-top: 9px;
+  }
+
+  .wp-back-emblem-wrap {
+    width: 88px;
+    height: 88px;
+  }
+
+  .wp-back-logo {
+    width: 70px;
+    height: 70px;
   }
 }
 
-/* ================= MOBILE (up to 768px) ================= */
-@media (max-width: 768px) {
-
-  .animated-text {
-    font-size: 28px;
-    max-width: 100%;
-    padding: 0 10px;
+/* Portrait Tablet (768px -> 960px) — tall 2x2 pinned 3D grid */
+@media (min-width: 768px) and (max-width: 960px) {
+  .wp-header-layer {
+    padding-top: 94px;
   }
 
-  .ourwork-main-heading {
-    font-size: 28px;
+  .wp-top-tag {
+    margin-bottom: 8px;
   }
 
-  .our-works-bg-image {
-    height: 32px;
+  .wp-heading-line {
+    white-space: normal;
   }
 
-  .ourwork-icon-svg {
-    width: 14px;
-    height: 14px;
+  .wp-heading-line--1 {
+    font-size: clamp(1.4rem, 3.1vw, 1.95rem);
   }
 
-  .our-works-text {
-    font-size: 12px;
-    left: 32px;
+  .wp-heading-line--2 {
+    font-size: clamp(1.5rem, 3.3vw, 2.1rem);
   }
 
-  /* Stack cards vertically on mobile */
-     .workprocess-scroll-area {
-        padding: 0px 16px 45px;
-    }
-
-  .workprocess-cards-grid {
-    position: static;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    align-items: center;
+  .wp-card-face--front {
+    padding: 18px;
   }
 
-  .workprocess-card {
-    position: relative !important;
-    transform: none !important;
-    left: auto !important;
-    width: 100%;
-    max-width: 340px;
-    min-height: auto;
-    padding: 28px 24px;
-  }
-
-  .workprocess-icon-wrapper {
+  .wp-front-icon {
     width: 40px;
     height: 40px;
-    margin-bottom: 20px;
+    border-radius: 11px;
   }
 
-  .workprocess-card-title {
-    font-size: 20px;
-    margin-bottom: 10px;
+  .wp-front-content {
+    padding: 10px 0 4px;
   }
 
-  .workprocess-card-description {
-    font-size: 14px;
-    line-height: 1.5;
+  .wp-front-title {
+    font-size: 1.15rem;
+  }
+
+  .wp-front-divider {
+    margin: 10px 0;
+  }
+
+  .wp-front-list {
+    gap: 8px;
+  }
+
+  .wp-front-item {
+    font-size: 0.8rem;
+  }
+
+  .wp-front-bottom {
+    display: none;
+  }
+
+  .wp-back-emblem-wrap {
+    width: 80px;
+    height: 80px;
+  }
+
+  .wp-back-logo {
+    width: 64px;
+    height: 64px;
   }
 }
 
-/* ================= SMALL MOBILE (up to 480px) ================= */
-@media (max-width: 480px) {
-
-    .workprocess-scroll-area {
-        padding: 0px 16px 45px;
-    }
-
-  .workprocess-cards-grid {
-    position: static;
+/* =========================================================
+   MOBILE (<= 767px) — VERTICAL CARDS, NO 3D FLIP / PINNING
+   ========================================================= */
+@media (max-width: 767px) {
+  .wp-stage {
+    height: auto;
+    min-height: 0;
+    padding: 78px 18px 64px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    align-items: center;
-    margin: 0 auto;
+    gap: 28px;
   }
 
-  .workprocess-card {
-    position: relative !important;
+  .wp-bg-canvas,
+  .wp-hud,
+  .wp-card-face--back {
+    display: none !important;
+  }
+
+  .wp-card-float {
+    animation: none !important;
     transform: none !important;
-    left: auto !important;
-    width: clamp(260px, 90vw, 340px);
-    padding: clamp(20px, 5vw, 28px);
-    border-radius: 18px;
+    transform-style: flat;
   }
 
-  .workprocess-card-title {
-    font-size: clamp(18px, 5vw, 22px);
+  .wp-header-layer {
+    position: relative;
+    inset: auto;
+    padding: 0;
   }
 
-  .workprocess-card-description {
-    font-size: clamp(13px, 4vw, 15px);
-    line-height: 1.5;
+  .wp-heading-line {
+    white-space: normal;
   }
 
-  .ourwork-main-heading {
-    font-size: clamp(24px, 6vw, 32px);
+  .wp-heading-line--1 {
+    font-size: clamp(1.45rem, 6.2vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .wp-heading-line--2 {
+    font-size: clamp(1.55rem, 6.6vw, 2.15rem);
+    line-height: 1.2;
+  }
+
+  .wp-deck-stage {
+    position: relative;
+    inset: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    perspective: none;
+    transform: none !important;
+    pointer-events: auto;
+  }
+
+  .wp-card-slot {
+    position: relative;
+    width: min(100%, 304px) !important;
+    height: auto !important;
+    min-height: 392px;
+    margin: 0 auto;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .wp-card-flipper {
+    transform: none !important;
+    transform-style: flat;
+  }
+
+  .wp-card-face--front {
+    position: relative;
+    inset: auto;
+    min-height: 392px;
+    transform: none !important;
+    padding: 26px 20px;
+    gap: 10px;
+  }
+
+  .wp-front-content {
+    padding: 10px 0 4px;
+    margin: 0;
+  }
+
+  .wp-front-title {
+    font-size: 1.32rem;
+  }
+
+  .wp-front-list {
+    gap: 10px;
+  }
+
+  .wp-front-item {
+    font-size: 0.9rem;
+  }
+
+  .wp-front-bottom {
+    display: none;
   }
 }
 
-@media (max-width: 768px) {
-  .workprocess-cards-grid {
-    margin: 0;   /* 🔥 idhu romba important */
-  }
-}
-
-
-/* ==============================
-   WORK PROCESS – MOBILE 4 LINES
-============================== */
-
-@media (max-width: 768px) {
-
-  .work-process-section1 {
-    padding: 0 10px 3px!important;   /* 🔥 side space kammi */
+@media (prefers-reduced-motion: reduce) {
+  .wp-bg-canvas,
+  .wp-hud,
+  .wp-card-face--back {
+    display: none !important;
   }
 
-  .workprocess-mobile-heading {
-    max-width: 260px !important;   /* 🔥 4 line control */
-    margin: 0 auto 20px auto !important;
-    padding: 0 !important;
+  .wp-card-float {
+    animation: none !important;
+    transform: none !important;
+    transform-style: flat;
   }
 
-  .workprocess-mobile-heading .word {
-    font-size: 30px !important;
-    line-height: 1.15 !important;
+  .wp-stage {
+    height: auto;
+    min-height: 0;
+    padding: 84px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
   }
 
-}
-
-/* 🔥 WORK PROCESS – MOBILE SIDE GAP REMOVE */
-@media (max-width: 480px) {
-
-  .work-process-section1 .container {
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    max-width: 100% !important;
+  .wp-header-layer {
+    position: relative;
+    inset: auto;
+    padding: 0;
   }
 
-  .work-process-section1 .workprocess-mobile-heading {
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin: 0 auto 25px auto !important; /* 👈 heading keela konjam space */
+  .wp-heading-line {
+    white-space: normal;
   }
 
+  .wp-deck-stage {
+    position: relative;
+    inset: auto;
+    width: min(1240px, 100%);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 22px;
+    perspective: none;
+    transform: none !important;
+    pointer-events: auto;
+  }
+
+  .wp-card-slot {
+    position: relative;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 440px;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .wp-card-float {
+    animation: none !important;
+    transform: none !important;
+    transform-style: flat;
+  }
+
+  .wp-card-flipper {
+    transform: none !important;
+    transform-style: flat;
+  }
+
+  .wp-card-face--front {
+    position: relative;
+    inset: auto;
+    transform: none !important;
+    height: 100%;
+  }
 }
