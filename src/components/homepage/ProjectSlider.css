@@ -1,202 +1,332 @@
 /* =========================================================
-   OUR WORKS — FRAMED 3D INTERACTIVE PROJECT SHOWCASE
-   Individual scroll entrance directions, cursor 3D tilt,
-   spotlight lighting, animated border highlights & Ken Burns motion
+   PCS — CONNECTED 3-WAGON AI ROBOT PULL SHOWCASE
+   Robot walks forward right -> left pulling a glowing tow rope
+   attached to 3 physically connected rolling project wagons.
    ========================================================= */
-.ps-wrap {
-  min-height: calc((var(--slides) + var(--hold-start, 0) + var(--hold-end, 0) + 0.1) * 100vh);
-  background: #ffffff;
+.pcs-wt-showcase {
   position: relative;
+  width: 100%;
+  background: #040512;
+  color: #f8fafc;
+  font-family: "WF Visual Sans", sans-serif;
+  overflow: hidden;
+  z-index: 4;
 }
 
-.ps-sticky {
-  position: sticky;
-  top: 0;
+.pcs-wt-stage {
+  position: relative;
+  width: 100%;
   height: 100vh;
+  min-height: 620px;
   overflow: hidden;
+}
+
+.pcs-wt-bg-base {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 42%, rgba(30, 27, 75, 0.74) 0%, transparent 72%),
+    linear-gradient(180deg, #040512 0%, #07081e 52%, #050516 100%);
+}
+
+.pcs-wt-grid-floor {
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  bottom: -14%;
+  height: 48%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.24;
+  background-image:
+    linear-gradient(rgba(129, 140, 248, 0.28) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, 0.22) 1px, transparent 1px);
+  background-size: 64px 48px;
+  transform: perspective(540px) rotateX(68deg);
+  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 88%);
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 88%);
+}
+
+.pcs-wt-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(88px);
+  pointer-events: none;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.pcs-wt-glow--left {
+  width: min(560px, 50vw);
+  height: min(560px, 50vw);
+  left: 4%;
+  top: 22%;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.36) 0%, rgba(56, 189, 248, 0.14) 48%, transparent 72%);
+}
+
+.pcs-wt-glow--right {
+  width: min(620px, 54vw);
+  height: min(620px, 54vw);
+  right: 4%;
+  top: 18%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(99, 102, 241, 0.16) 45%, transparent 72%);
+}
+
+.pcs-wt-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ========= SCENE 1–2: BIG CENTERED "OUR WORKS" INTRO ========= */
+.pcs-wt-intro-wrap {
+  position: absolute;
+  inset: 0;
+  padding: 0 clamp(24px, 5vw, 72px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(
-    ellipse 70% 52% at 50% 48%,
-    rgba(241, 243, 255, 0.85) 0%,
-    #ffffff 74%
-  );
-}
-
-/* ========= TOP PROGRESS BAR ========= */
-.ps-progress {
-  position: absolute;
-  top: clamp(94px, 11.4vh, 110px);
-  left: 0;
-  right: 0;
-  padding: 10px 24px;
-  z-index: 20;
-}
-
-.ps-track {
-  max-width: 900px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 0;
-}
-
-.ps-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  border: 2px solid #cbd5e1;
-  background: #fff;
-  color: #111827;
-  flex: 0 0 auto;
-  cursor: pointer;
-  transition:
-    width 0.4s ease,
-    height 0.4s ease,
-    transform 0.35s ease,
-    background 0.4s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
-}
-
-.ps-dot:hover {
-  transform: scale(1.18);
-}
-
-.ps-dotNum {
-  display: none !important;
-}
-
-.ps-dot.active {
-  width: 14px;
-  height: 14px;
-  background: linear-gradient(135deg, #101166, #6d28d9);
-  border-color: #4f46e5;
-  transform: scale(1.12);
-  box-shadow: 0 0 0 5px rgba(99, 102, 241, 0.16), 0 8px 18px rgba(79, 70, 229, 0.3);
-}
-
-.ps-dot.done {
-  border-color: #4f46e5;
-  background: #4f46e5;
-}
-
-.ps-line {
-  flex: 1 1 auto;
-  height: 2px;
-  margin: 0 12px;
-  background: #e2e8f0;
-  border-radius: 999px;
-  overflow: hidden;
-  position: relative;
-}
-
-.ps-lineFill {
-  height: 100%;
-  width: 100%;
-  background: linear-gradient(90deg, #101166, #6d28d9);
-  transform-origin: left center;
-  transform: scaleX(0);
-  transition: transform 0.06s linear;
-}
-
-/* ========= STAGE & INDIVIDUAL ENTRANCE PERSONALITIES ========= */
-.ps-stage {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  perspective: 1400px;
-  z-index: 5;
-}
-
-.ps-slide {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(132px, 15.6vh, 154px) clamp(20px, 4vw, 56px) clamp(26px, 4vh, 44px);
-  box-sizing: border-box;
-  opacity: 0;
+  text-align: center;
+  z-index: 16;
   pointer-events: none;
-  transition:
-    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.84s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
 }
 
-/* Unique entrance & exit directions per project */
-.ps-slide--up.next { transform: translate3d(0, 48px, 0) scale(0.95); }
-.ps-slide--up.prev { transform: translate3d(0, -34px, 0) scale(0.96); }
-
-.ps-slide--right.next { transform: translate3d(72px, 0, 0) rotateY(-5deg) scale(0.96); }
-.ps-slide--right.prev { transform: translate3d(-56px, 0, 0) rotateY(4deg) scale(0.95); }
-
-.ps-slide--left.next { transform: translate3d(-72px, 0, 0) rotateY(5deg) scale(0.96); }
-.ps-slide--left.prev { transform: translate3d(56px, 0, 0) rotateY(-4deg) scale(0.95); }
-
-.ps-slide--scale.next { transform: translate3d(0, 28px, -40px) scale(0.89); }
-.ps-slide--scale.prev { transform: translate3d(0, -24px, 0) scale(1.04); }
-
-.ps-slide.active {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) rotateY(0deg) scale(1);
-  pointer-events: auto;
-  z-index: 3;
+.pcs-wt-intro-tag {
+  margin-bottom: clamp(18px, 2.8vh, 30px);
 }
 
-.ps-slide.prev { z-index: 1; }
-.ps-slide.next { z-index: 2; }
+.pcs-wt-intro-tag .top-center1 {
+  margin-bottom: 0;
+}
 
-/* ========= INTERACTIVE 3D PROJECT CARD ========= */
-.ps-card {
-  --rx: 0deg;
-  --ry: 0deg;
-  --mx: 50%;
-  --my: 50%;
-  position: relative;
-  width: min(1240px, 100%);
+.pcs-wt-intro-tag .commontag {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.42);
+  color: #f1f5f9;
+  padding: 6px 18px 6px 14px;
+  font-size: 14px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 26px rgba(99, 102, 241, 0.18);
+}
+
+.pcs-wt-intro-tag .commontag img {
+  filter: brightness(0) invert(1);
+}
+
+.pcs-wt-intro-statement {
+  margin: 0;
+  max-width: 1060px;
+  font-family: "WF Visual Sans", sans-serif !important;
+  font-size: clamp(2.1rem, 4.7vw, 4.2rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  color: #f8fafc;
+  text-shadow: 0 18px 56px rgba(79, 70, 229, 0.28);
+}
+
+.pcs-wt-intro-gradient {
+  font-family: "Playfair Display", serif !important;
+  font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(100deg, #818cf8 0%, #c084fc 48%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Persistent sleek "OUR PROJECTS" header above the rolling train */
+.pcs-wt-top-kicker {
+  position: absolute;
+  top: clamp(98px, 12vh, 118px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.pcs-wt-top-kicker span {
+  display: inline-block;
+  font-size: clamp(0.88rem, 1.35vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #e0e7ff;
+  text-shadow: 0 0 24px rgba(129, 140, 248, 0.55);
+}
+
+/* Glowing horizontal track rail underneath robot & rolling wagons */
+.pcs-wt-track-rail {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: calc(50% + 205px);
+  height: 2px;
+  z-index: 5;
+  pointer-events: none;
+  transform-origin: center center;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(129, 140, 248, 0.45) 14%,
+    rgba(56, 189, 248, 0.78) 50%,
+    rgba(167, 139, 250, 0.45) 86%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px rgba(99, 102, 241, 0.48);
+}
+
+/* ========= LIVE GLOWING CONNECTING ROPES SVG ========= */
+.pcs-wt-rope-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
   height: 100%;
-  max-height: 700px;
-  border-radius: 28px;
-  overflow: hidden;
-  background: #0b0d24;
-  transform: perspective(1200px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition:
-    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 0.45s ease;
-  box-shadow:
-    0 24px 60px rgba(15, 23, 42, 0.16),
-    0 6px 18px rgba(15, 23, 42, 0.08);
-  will-change: transform;
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  overflow: visible;
 }
 
-.ps-card.is-hovered {
-  transition:
-    transform 0.12s linear,
-    box-shadow 0.35s ease;
-  box-shadow:
-    0 34px 80px rgba(15, 23, 42, 0.24),
-    0 0 42px rgba(var(--proj-accent), 0.24);
+.pcs-wt-rope-glow,
+.pcs-wt-rope-link-glow {
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.42;
+  filter: blur(4px);
 }
 
-/* Animated gradient border highlight */
-.ps-card-border {
+.pcs-wt-rope-glow { stroke-width: 11px; }
+.pcs-wt-rope-link-glow { stroke-width: 9px; }
+
+.pcs-wt-rope-core,
+.pcs-wt-rope-link-core {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.pcs-wt-rope-core { stroke-width: 5px; }
+.pcs-wt-rope-link-core { stroke-width: 4px; }
+
+.pcs-wt-rope-braid {
+  fill: none;
+  stroke: rgba(233, 213, 255, 0.9);
+  stroke-width: 2px;
+  stroke-dasharray: 6 7;
+  stroke-linecap: round;
+}
+
+.pcs-wt-hitch-hand {
+  fill: #e0e7ff;
+  stroke: #8b5cf6;
+  stroke-width: 2.5px;
+  filter: drop-shadow(0 0 12px rgba(167, 139, 250, 0.95));
+}
+
+.pcs-wt-hitch-node {
+  fill: #38bdf8;
+  stroke: #e0e7ff;
+  stroke-width: 2px;
+  filter: drop-shadow(0 0 9px rgba(56, 189, 248, 0.95));
+}
+
+/* ========= FULL-BODY RIGGED 3D HUMANOID ROBOT ========= */
+.pcs-wt-robot {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 268px);
+  width: 410px;
+  height: 555px;
+  z-index: 11;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.pcs-wt-robot-halo {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 8%;
+  bottom: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(124, 58, 237, 0.34) 0%,
+    rgba(56, 189, 248, 0.16) 46%,
+    transparent 74%
+  );
+  filter: blur(42px);
+  z-index: 0;
+}
+
+.pcs-wt-robot3d {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.pcs-wt-robot3d canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ========= THREE CONNECTED PROJECT WAGONS ========= */
+.pcs-wt-wagons-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.pcs-wt-wagon {
+  position: absolute;
+  left: 0;
+  top: calc(50% - 186px);
+  width: clamp(230px, 22.5vw, 344px);
+  height: 384px;
+  border-radius: 22px;
+  background: rgba(12, 14, 38, 0.9);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  pointer-events: auto;
+  opacity: 0;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.56),
+    0 0 36px rgba(var(--proj-accent), 0.16);
+  transform-origin: center 75%;
+  will-change: transform, opacity;
+}
+
+.pcs-wt-wagon-border {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 2px;
-  z-index: 7;
+  padding: 1.5px;
   pointer-events: none;
-  opacity: 0.45;
+  z-index: 6;
   background: linear-gradient(
-    130deg,
+    135deg,
     rgba(var(--proj-accent), 0.85) 0%,
-    rgba(255, 255, 255, 0.3) 45%,
+    rgba(255, 255, 255, 0.24) 48%,
     rgba(var(--proj-accent-alt), 0.85) 100%
   );
   -webkit-mask:
@@ -204,335 +334,460 @@
     linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  transition: opacity 0.35s ease;
 }
 
-.ps-card.is-hovered .ps-card-border {
-  opacity: 1;
+.pcs-wt-wagon-media {
+  position: relative;
+  height: 178px;
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
-/* Media container + subtle video-like ambient Ken Burns motion */
-.ps-card-media {
+.pcs-wt-wagon-media-inner {
   position: absolute;
   inset: 0;
-  overflow: hidden;
-  z-index: 1;
 }
 
-.ps-img {
+.pcs-wt-wagon-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transform: scale(1.03);
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
-.ps-slide.active .ps-card--pan-right .ps-img {
-  animation: psKenPanRight 16s ease-in-out infinite alternate;
+.pcs-wt-motion--pan-right .pcs-wt-wagon-img {
+  animation: pcsWtPanRight 16s ease-in-out infinite alternate;
 }
-.ps-slide.active .ps-card--drift-diag .ps-img {
-  animation: psKenDriftDiag 18s ease-in-out infinite alternate;
+.pcs-wt-motion--drift-diag .pcs-wt-wagon-img {
+  animation: pcsWtDriftDiag 18s ease-in-out infinite alternate;
 }
-.ps-slide.active .ps-card--zoom-in .ps-img {
-  animation: psKenZoomIn 17s ease-in-out infinite alternate;
-}
-.ps-slide.active .ps-card--pan-up .ps-img {
-  animation: psKenPanUp 16s ease-in-out infinite alternate;
+.pcs-wt-motion--zoom-in .pcs-wt-wagon-img {
+  animation: pcsWtZoomIn 17s ease-in-out infinite alternate;
 }
 
-.ps-card.is-hovered .ps-img {
-  animation-play-state: paused;
-  transform: scale(1.08);
+@keyframes pcsWtPanRight {
+  0% { transform: scale(1.04) translate3d(-1.5%, 0, 0); }
+  100% { transform: scale(1.1) translate3d(1.5%, -0.6%, 0); }
 }
 
-@keyframes psKenPanRight {
-  0% { transform: scale(1.04) translate3d(-1.4%, 0, 0); }
-  100% { transform: scale(1.09) translate3d(1.6%, -0.6%, 0); }
+@keyframes pcsWtDriftDiag {
+  0% { transform: scale(1.04) translate3d(1.2%, 0.9%, 0); }
+  100% { transform: scale(1.1) translate3d(-1.2%, -1%, 0); }
 }
 
-@keyframes psKenDriftDiag {
-  0% { transform: scale(1.04) translate3d(1.2%, 1%, 0); }
-  100% { transform: scale(1.1) translate3d(-1.4%, -1.2%, 0); }
+@keyframes pcsWtZoomIn {
+  0% { transform: scale(1.03) translate3d(0, 0.7%, 0); }
+  100% { transform: scale(1.11) translate3d(0, -0.7%, 0); }
 }
 
-@keyframes psKenZoomIn {
-  0% { transform: scale(1.02) translate3d(0, 0.6%, 0); }
-  100% { transform: scale(1.11) translate3d(0, -0.8%, 0); }
-}
-
-@keyframes psKenPanUp {
-  0% { transform: scale(1.05) translate3d(0, 1.8%, 0); }
-  100% { transform: scale(1.09) translate3d(-0.8%, -1.4%, 0); }
-}
-
-/* Dark bottom gradient veil for crisp readability */
-.ps-overlay {
+.pcs-wt-wagon-sheen {
   position: absolute;
-  inset: 0;
+  top: -20%;
+  bottom: -20%;
+  left: -40%;
+  width: 45%;
+  pointer-events: none;
   z-index: 2;
-  pointer-events: none;
   background: linear-gradient(
-    to top,
-    rgba(6, 8, 26, 0.88) 0%,
-    rgba(6, 8, 26, 0.42) 42%,
-    rgba(6, 8, 26, 0.08) 76%,
-    rgba(6, 8, 26, 0) 100%
+    105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0) 100%
   );
+  transform: skewX(-18deg);
+  animation: pcsWtSheen 9s ease-in-out infinite;
 }
 
-/* Cursor-following radial gradient spotlight */
-.ps-spotlight {
+@keyframes pcsWtSheen {
+  0%, 100% { transform: translateX(0) skewX(-18deg); opacity: 0; }
+  20% { opacity: 0.7; }
+  54% { transform: translateX(340%) skewX(-18deg); opacity: 0; }
+}
+
+.pcs-wt-wagon-shade {
   position: absolute;
   inset: 0;
-  z-index: 3;
   pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    520px circle at var(--mx) var(--my),
-    rgba(var(--proj-accent), 0.24) 0%,
-    rgba(var(--proj-accent-alt), 0.12) 34%,
-    transparent 68%
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 8, 24, 0.08) 0%,
+    rgba(12, 14, 38, 0.92) 100%
   );
-  transition: opacity 0.35s ease;
 }
 
-.ps-card.is-hovered .ps-spotlight {
-  opacity: 1;
-}
-
-/* ========= STAGGERED CARD CONTENT ========= */
-.ps-text {
+.pcs-wt-wagon-index {
   position: absolute;
-  left: 50%;
-  bottom: clamp(28px, 6vh, 56px);
-  transform: translateX(-50%);
-  width: min(920px, calc(100% - 48px));
-  text-align: center;
-  color: #fff;
-  z-index: 6;
-  pointer-events: auto;
-}
-
-.ps-proj-index,
-.ps-title,
-.ps-tags {
-  opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.ps-slide.active .ps-proj-index {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.16s;
-}
-
-.ps-slide.active .ps-title {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.26s;
-}
-
-.ps-slide.active .ps-tags {
-  opacity: 1;
-  transform: translateY(0);
-  transition-delay: 0.36s;
-}
-
-.ps-proj-index {
-  display: inline-block;
-  font-family: "WF Visual Sans", sans-serif;
-  font-size: 12px;
+  top: 12px;
+  left: 12px;
+  z-index: 4;
+  font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.78);
-  padding: 5px 12px;
+  color: #f1f5f9;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(var(--proj-accent), 0.45);
+  background: rgba(6, 8, 24, 0.68);
+  border: 1px solid rgba(var(--proj-accent), 0.55);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  margin-bottom: 12px;
 }
 
-.ps-title {
-  font-family: "WF Visual Sans", sans-serif;
-  font-weight: 600;
-  font-size: clamp(28px, 3.6vw, 46px);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  text-align: center;
-  margin-bottom: 18px;
-  text-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-}
-
-.ps-tags {
+.pcs-wt-wagon-body {
+  padding: 14px 18px 16px;
   display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 5px;
 }
 
-/* Arrow icon glide on hover inside View Project button */
-.ps-card .btn-primaryhome .icon-circle,
-.ps-card .btn-primaryhome .icon-circle img {
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+.pcs-wt-wagon-tech {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: rgba(196, 181, 253, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.ps-card .btn-primaryhome:hover .icon-circle {
-  transform: scale(1.06);
+.pcs-wt-wagon-title {
+  margin: 0;
+  font-family: "WF Visual Sans", sans-serif !important;
+  font-size: clamp(1.1rem, 1.45vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #ffffff;
 }
 
-.ps-card .btn-primaryhome:hover .icon-circle img {
-  transform: translateX(3px);
+.pcs-wt-wagon-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.44;
+  color: rgba(226, 232, 240, 0.82);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
-/* ========= MOBILE & TABLET VERTICAL STACK (<= 768px) ========= */
-@media (max-width: 768px) {
-  .ps-progress {
-    display: none;
+.pcs-wt-wagon-cta {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.pcs-wt-wagon-cta .btn-primaryhome {
+  padding: 5px 14px 5px 5px;
+  font-size: 12.5px;
+  background: #f8fafc;
+  color: #0b0e38;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pcs-wt-wagon-cta .icon-circle {
+  width: 26px;
+  height: 26px;
+}
+
+.pcs-wt-wagon-cta .btn-primaryhome:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(var(--proj-accent), 0.34);
+}
+
+/* Subtle futuristic dual hover-wheels underneath each rolling wagon */
+.pcs-wt-wagon-wheels {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: -14px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.pcs-wt-wheel {
+  width: 22px;
+  height: 12px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #e0e7ff 0%, #6366f1 55%, #1e1b4b 100%);
+  box-shadow: 0 0 14px rgba(var(--proj-accent), 0.72), 0 6px 12px rgba(0, 0, 0, 0.55);
+}
+
+/* Bottom scroll progress hairline */
+.pcs-wt-hud {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(18px, 3vh, 30px);
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.pcs-wt-hud-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  color: rgba(203, 213, 225, 0.65);
+}
+
+.pcs-wt-hud-bar {
+  width: min(260px, 50vw);
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.pcs-wt-hud-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #38bdf8 0%, #8b5cf6 52%, #ec4899 100%);
+}
+
+/* Short laptop safety (e.g., 1366x680) */
+@media (min-width: 1025px) and (max-height: 750px) {
+  .pcs-wt-top-kicker {
+    top: 96px;
   }
 
-  .ps-wrap {
-    min-height: auto;
-    padding: 12px 16px 36px;
+  .pcs-wt-robot {
+    top: calc(50% - 216px);
+    width: 360px;
+    height: 475px;
   }
 
-  .ps-sticky {
-    position: static;
+  .pcs-wt-wagon {
+    top: calc(50% - 156px);
+    height: 344px;
+  }
+
+  .pcs-wt-wagon-media {
+    height: 148px;
+  }
+
+  .pcs-wt-track-rail {
+    top: calc(50% + 195px);
+  }
+}
+
+/* Tablet (768px -> 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .pcs-wt-robot {
+    top: calc(50% - 202px);
+    width: 285px;
+    height: 435px;
+  }
+
+  .pcs-wt-wagon {
+    height: 326px;
+    top: calc(50% - 154px);
+    border-radius: 18px;
+  }
+
+  .pcs-wt-wagon-media {
+    height: 132px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .pcs-wt-wagon-body {
+    padding: 12px 14px 14px;
+    gap: 4px;
+  }
+
+  .pcs-wt-wagon-tech {
+    font-size: 9.5px;
+  }
+
+  .pcs-wt-wagon-title {
+    font-size: 0.96rem;
+  }
+
+  .pcs-wt-wagon-desc {
+    font-size: 10.5px;
+    line-height: 1.38;
+    -webkit-line-clamp: 4;
+  }
+
+  .pcs-wt-wagon-cta .btn-primaryhome {
+    padding: 4px 12px 4px 4px;
+    font-size: 11.5px;
+  }
+
+  .pcs-wt-wagon-cta .icon-circle {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pcs-wt-track-rail {
+    top: calc(50% + 179px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 860px) {
+  .pcs-wt-robot {
+    top: calc(50% - 166px);
+    width: 235px;
+    height: 392px;
+  }
+}
+
+/* =========================================================
+   MOBILE (<= 767px) — ROBOT & TRAIN DISABLED, VERTICAL CARDS
+   ========================================================= */
+@media (max-width: 767px) {
+  .pcs-wt-stage {
     height: auto;
-    overflow: visible;
-    display: block;
-    background: #fff;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 96px 18px 64px;
+    gap: 26px;
   }
 
-  .ps-stage {
-    position: static;
-    perspective: none;
+  .pcs-wt-particles,
+  .pcs-wt-robot,
+  .pcs-wt-rope-svg,
+  .pcs-wt-track-rail,
+  .pcs-wt-hud,
+  .pcs-wt-grid-floor,
+  .pcs-wt-wagon-wheels,
+  .pcs-wt-wagon-sheen {
+    display: none !important;
   }
 
-  .ps-slide {
+  .pcs-wt-intro-wrap {
     position: relative;
     inset: auto;
     padding: 0;
-    margin-bottom: 22px;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .pcs-wt-intro-statement {
+    font-size: clamp(1.6rem, 6.8vw, 2.2rem);
+    line-height: 1.24;
+  }
+
+  .pcs-wt-top-kicker {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    text-align: center;
+    opacity: 1 !important;
+    margin-bottom: -6px;
+  }
+
+  .pcs-wt-wagons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
     pointer-events: auto;
-    transition: none !important;
   }
 
-  .ps-slide:last-child {
-    margin-bottom: 0;
+  .pcs-wt-wagon {
+    position: relative;
+    inset: auto;
+    width: 100% !important;
+    height: auto;
+    opacity: 1 !important;
+    transform: none !important;
+    overflow: hidden;
   }
 
-  .ps-card {
-    height: 360px;
-    max-height: none;
-    border-radius: 22px;
-    transform: translate3d(0, 26px, 0);
-    opacity: 0;
-    transition:
-      opacity 0.6s ease var(--card-delay, 0s),
-      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0s);
-    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  .pcs-wt-wagon-media {
+    height: 220px;
   }
 
-  .ps-card.is-mobile-visible {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-
-  .ps-card-media .ps-img {
+  .pcs-wt-wagon-img {
     animation: none !important;
     transform: none !important;
   }
 
-  .ps-spotlight {
-    display: none;
+  .pcs-wt-wagon-body {
+    padding: 18px 18px 22px;
+    gap: 8px;
   }
 
-  .ps-text {
-    bottom: 26px;
-    left: 20px;
-    right: 20px;
-    width: auto;
-    transform: none;
-    text-align: left;
+  .pcs-wt-wagon-title {
+    font-size: 1.4rem;
   }
 
-  .ps-proj-index,
-  .ps-title,
-  .ps-tags {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .pcs-wt-wagon-desc {
+    font-size: 0.88rem;
+    -webkit-line-clamp: unset;
   }
 
-  .ps-proj-index {
-    font-size: 11px;
-    margin-bottom: 8px;
+  .pcs-wt-wagon-cta .btn-primaryhome {
+    padding: 8px 20px 8px 8px;
+    font-size: 14px;
   }
 
-  .ps-title {
-    font-size: 26px;
-    text-align: left;
-    margin-bottom: 14px;
-  }
-
-  .ps-tags {
-    justify-content: flex-start;
-  }
-}
-
-@media (max-width: 480px) {
-  .ps-card {
-    height: 330px;
-    border-radius: 18px;
-  }
-
-  .ps-title {
-    font-size: 23px;
-  }
-}
-
-/* Tablet landscape fine-tuning */
-@media (min-width: 769px) and (max-width: 1024px) {
-  .ps-progress {
-    top: 82px;
-  }
-
-  .ps-card {
-    max-height: 580px;
-    border-radius: 24px;
+  .pcs-wt-wagon-cta .icon-circle {
+    width: 32px;
+    height: 32px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ps-slide,
-  .ps-card,
-  .ps-img,
-  .ps-proj-index,
-  .ps-title,
-  .ps-tags {
+  .pcs-wt-particles,
+  .pcs-wt-robot,
+  .pcs-wt-rope-svg,
+  .pcs-wt-track-rail,
+  .pcs-wt-hud,
+  .pcs-wt-wagon-wheels,
+  .pcs-wt-wagon-sheen {
+    display: none !important;
+  }
+
+  .pcs-wt-stage {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 64px 24px;
+    gap: 28px;
+  }
+
+  .pcs-wt-intro-wrap,
+  .pcs-wt-top-kicker {
+    position: relative;
+    inset: auto;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pcs-wt-wagons-container {
+    width: min(1100px, 100%);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 22px;
+    pointer-events: auto;
+  }
+
+  .pcs-wt-wagon {
+    position: relative;
+    inset: auto;
+    width: 100% !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .pcs-wt-wagon-img {
     animation: none !important;
-    transition: none !important;
-  }
-
-  .ps-card {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .ps-slide.active .ps-proj-index,
-  .ps-slide.active .ps-title,
-  .ps-slide.active .ps-tags {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }

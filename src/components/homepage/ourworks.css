@@ -4,13 +4,51 @@
   background-color: white;
   font-family: 'WF Visual Sans', sans-serif;
 }
-.ourwork-section{
-      font-family: "WF Visual Sans" !important;
-background-color: white;
-          padding: 80px 0px 40px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+/* Dark cinematic transition band leading smoothly into the AI Robot showcase */
+.ourwork-section {
+  font-family: "WF Visual Sans" !important;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 68% 60% at 50% 62%, rgba(99, 102, 241, 0.16) 0%, transparent 72%),
+    linear-gradient(180deg, #0b0e28 0%, #050615 58%, #040512 100%);
+  padding: clamp(82px, 11vh, 116px) 24px clamp(44px, 6vh, 68px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ourwork-section .commontag {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(167, 139, 250, 0.34);
+  color: #e9e7ff;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.ourwork-section .commontag img {
+  filter: brightness(0) invert(1);
+}
+
+.ourwork-section .animated-text2 .word {
+  color: rgba(203, 213, 225, 0.24);
+  transition: color 0.3s ease;
+}
+
+.ourwork-section .animated-text2 .word.filled {
+  color: #f8fafc;
+}
+
+.ourwork-section .animated-text2 .gradient-word {
+  color: rgba(196, 181, 253, 0.32) !important;
+}
+
+.ourwork-section .animated-text2 .gradient-word.filled {
+  background: linear-gradient(100deg, #818cf8 0%, #c084fc 48%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent !important;
 }
 
 /* Top Section */
@@ -181,7 +219,7 @@ background-color: white;
 /* Responsive Design */
 @media (min-width: 768px) {
    .ourwork-section{
-    padding:60px 100px;
+    padding: clamp(72px, 10vh, 108px) 60px clamp(42px, 5.5vh, 64px);
   }
   .ourwork-main-heading {
     font-size: 3.75rem;

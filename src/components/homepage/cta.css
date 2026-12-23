@@ -1,244 +1,318 @@
-/* MAIN WRAPPER */
-.cta_section_wrapper {
+@font-face {
+  font-family: "WF Visual Sans" !important;
+  src: url("/public/fonts/V0.3/V0.3/VF/WFVisualSansVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===================================================
+   LUSION-INSPIRED INTERACTIVE BLUE CLOSING SECTION
+   =================================================== */
+.lusion-cta-section {
+  position: relative;
   width: 100%;
-  /* min-height: 100vh;      FULL SCREEN HEIGHT */
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  justify-content: center;   /* CENTER VERTICALLY */
-  align-items: center;       /* CENTER HORIZONTALLY */
-  text-align: center;
-  padding-top: 40px;
-  padding-bottom: 40px;
-  background: #fff;
-}
-
-
-/* HEADING CONTAINER */
-.cta_section_heading {
-  margin-bottom: 40px;
-}
-
-/* MAIN TITLE — Figma accurate */
-.cta_title_line1,
-.cta_title_line2 {
-  font-family: "WF Visual Sans" !important;
-  font-size: 48px;
-  font-weight: 550;
-  line-height: 60px;
-  letter-spacing: 1%;
-  color: #000;
-}
-
-.cta_title_line2 {
-  margin-top: -10px;
-}
-
-/* Highlight word 'create' */
-.cta_highlight {
-  font-family: "Playfair Display", serif;
-  font-size: 54px;
-  font-weight: 600;
-  font-style: italic;
-  line-height: 60px;
-  letter-spacing: 1%;
-  color: #010146;
-}
-
-/* ============================= */
-/* CTA BUTTON — UPDATED VERSION */
-/* ============================= */
-
-/* CENTER BUTTON */
-.cta_btn_wrapper {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  margin-top: 30px;
-}
-
-/* BUTTON CONTAINER */
-.cta_btn {
-  position: relative;
-  width: 260px;
-  height: 75px;
-  display: flex;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 88% 72% at 50% 62%, #214bff 0%, #1132f0 46%, #081cb8 100%);
+  color: #ffffff;
+  overflow: hidden;
+  padding: 120px clamp(20px, 4vw, 64px) 110px;
+  box-sizing: border-box;
+  isolation: isolate;
+  user-select: none;
+  touch-action: pan-y;
 }
 
-/* BACKGROUND IMAGE */
-.cta_btn_bg {
+/* Full-bleed interactive particle canvas strictly behind typography */
+.lusion-cta-canvas {
   position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
   z-index: 1;
+  pointer-events: none;
+  display: block;
 }
 
-/* CIRCLE HOLDING AREA */
-.cta_btn_circle {
+/* Subtle soft radial contrast cushion behind the main heading */
+.lusion-cta-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 38% at 50% 48%, rgba(8, 28, 196, 0.32) 0%, rgba(8, 28, 196, 0) 100%),
+    linear-gradient(180deg, rgba(6, 18, 130, 0.35) 0%, transparent 24%, transparent 80%, rgba(5, 14, 108, 0.35) 100%);
+}
+
+/* CENTER TYPOGRAPHY */
+.lusion-cta-content {
   position: relative;
-  width: 55px;
-  height: 55px;
-  margin-left: 14px;
-  z-index: 5;
-}
-
-/* CIRCLE IMAGE */
-.cta_circle_img {
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 1380px;
   width: 100%;
-  height: 100%;
-  position: absolute;
-  object-fit: contain;
 }
 
-/* ARROW */
-.cta_arrow_icon {
-  position: absolute;
-  width: 20px;
-  height: 20px;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  z-index: 10;
+.lusion-cta-eyebrow {
+  margin: 0 0 clamp(22px, 3vh, 38px);
+  font-family: "WF Visual Sans" !important;
+  font-size: clamp(11px, 0.92vw, 13.5px);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 4px 18px rgba(4, 14, 110, 0.45);
 }
 
-/* BUTTON TEXT */
-.cta_btn_text {
-  margin-left: 12px;
+.lusion-cta-heading {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "WF Visual Sans" !important;
+  font-weight: 300;
+  font-size: clamp(46px, 9.6vw, 154px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: #ffffff;
+  cursor: pointer;
+  outline: none;
+  text-shadow: 0 10px 38px rgba(4, 14, 110, 0.38);
+}
+
+.lusion-cta-heading:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 14px;
+  border-radius: 12px;
+}
+
+.lusion-cta-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   white-space: nowrap;
-  font-family: "Inter", sans-serif;
-  font-weight: 600;
-  font-size: 20px;
-  color: #000;
-  z-index: 10;
 }
 
-/* ============================= */
-/* RESPONSIVE DESIGN */
-/* ============================= */
-
-@media (max-width: 768px) {
-    .cta_section_wrapper{
-    padding: 60px 40px;
-  }
-  .cta_title_line1,
-  .cta_title_line2 {
-    font-size: 35px;
-    line-height: 45px;
-  }
-
-  .cta_highlight {
-    font-size: 42px;
-  }
-
-  .cta_btn {
-    width: 220px;
-    height: 65px;
-  }
-
-  .cta_btn_circle {
-    width: 48px;
-    height: 48px;
-  }
-
-  .cta_btn_text {
-    font-size: 18px;
-  }
+.lusion-char-space {
+  display: inline-block;
+  width: 0.28em;
 }
 
-@media (max-width: 480px) {
-  .cta_section_wrapper{
-    /* margin-top: -180%; */
-    padding: 40px 40px;
-  }
-  .cta_title_line1 {
-    font-size: 19px;
-    line-height: 32px;
-  }
- 
-  .cta_title_line2 {
-    font-size: 19px;
-    line-height: 0px;
-    margin-top: -20px;
-  }
-  .cta_highlight {
-    font-size:19px;
-  }
-
-  .cta_btn {
-    width: 200px;
-    height: 60px;
-  }
-
-  .cta_btn_circle {
-    width: 42px;
-    height: 42px;
-  }
-
-  .cta_btn_text {
-    font-size: 16px;
-  }
-  .cta_section_wrapper{
-    padding-top: 0px;
-    padding-bottom: 40px;
-  }
-}
-@media (max-width: 425px) {
-  .cta_title_line1,
-  .cta_title_line2 {
-    font-size: 19px;
-    line-height: 26px;
-  }
-
-  .cta_highlight {
-    font-size: 19px;
-  }
-
-  .cta_section_heading {
-    margin-bottom: 2px;
-  }
-
-   .cta_section_wrapper {
-    padding: 40px 20px;   /* 🔥 TOP = BOTTOM */
-  }
-
-   .cicd-final {
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  .cicd-heading {
-    margin-bottom: 0 !important;
-  }
-
-  .cicd-image-wrap {
-    margin: 0 !important;
-    padding: 0 !important;
-  }
-
-  .cicd-image-wrap img {
-    display: block;
-    margin: 0 auto -5px auto; /* 🔥 tiny pull up */
-  }
-
-
+/* Individual clipped character mask */
+.lusion-char-mask {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.02;
+  padding: 0.01em 0.01em;
 }
 
-@media (max-width: 320px) {
-  .cta_title_line1,
-  .cta_title_line2 {
-    font-size: 20px;
-    line-height: 22px;
-  }
+.lusion-char-track {
+  position: relative;
+  display: inline-block;
+  will-change: transform;
+  animation: lusionCharLoop var(--char-dur, 5.8s) cubic-bezier(0.76, 0, 0.24, 1) var(--char-delay, 0s) infinite;
+}
 
-  .cta_highlight {
-    font-size: 14px;
-  }
+.lusion-char {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+}
 
-   .cta_section_wrapper {
-    padding: 40px 16px;   /* 🔥 SAME VISUAL FEEL */
+.lusion-char--clone {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  transform: translateY(calc(var(--char-dir, 1) * 108%));
+}
+
+.lusion-char-mask:hover .lusion-char {
+  opacity: 0.88;
+}
+
+/* Smooth staggered vertical slide-swap — holds legibly most of the cycle, glides cleanly */
+@keyframes lusionCharLoop {
+  0%,
+  80% {
+    transform: translateY(0%);
+  }
+  92%,
+  100% {
+    transform: translateY(calc(var(--char-dir, 1) * -108%));
   }
 }
 
+/* BOTTOM CENTER "CONTINUE TO SCROLL" PILL */
+.lusion-cta-scroll-pill {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(22px, 3.8vh, 40px);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: #ffffff;
+  color: #0b1b6d;
+  font-family: "WF Visual Sans" !important;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 14px 36px rgba(4, 14, 110, 0.34);
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s ease,
+    background-color 0.25s ease;
+}
 
+.lusion-cta-scroll-pill:hover {
+  transform: translateX(-50%) translateY(-3px);
+  box-shadow: 0 18px 42px rgba(4, 14, 110, 0.44);
+  background: #f4f7ff;
+}
+
+.lusion-cta-pill-text {
+  line-height: 1;
+}
+
+.lusion-pill-arrow-mask {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  overflow: hidden;
+}
+
+.lusion-pill-arrow {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: block;
+  will-change: transform;
+  animation: lusionArrowDrop 1.7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.lusion-pill-arrow--clone {
+  transform: translateY(-130%);
+  animation-name: lusionArrowDropClone;
+}
+
+@keyframes lusionArrowDrop {
+  0% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(130%);
+    opacity: 0;
+  }
+  71%,
+  100% {
+    transform: translateY(-130%);
+    opacity: 0;
+  }
+}
+
+@keyframes lusionArrowDropClone {
+  0%,
+  30% {
+    transform: translateY(-130%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+/* ===================================================
+   RESPONSIVE BREAKPOINTS
+   =================================================== */
+@media (min-width: 1025px) and (max-height: 760px) {
+  .lusion-cta-section {
+    padding: 106px 40px 92px;
+  }
+
+  .lusion-cta-heading {
+    font-size: clamp(56px, 8.8vw, 120px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .lusion-cta-section {
+    min-height: 88vh;
+    padding: 112px 28px 104px;
+  }
+
+  .lusion-cta-heading {
+    font-size: clamp(44px, 10.6vw, 104px);
+  }
+}
+
+@media (max-width: 767px) {
+  .lusion-cta-section {
+    min-height: 82vh;
+    padding: 104px 16px 98px;
+  }
+
+  .lusion-cta-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    max-width: 280px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+
+  .lusion-cta-heading {
+    font-size: clamp(38px, 12.2vw, 68px);
+    line-height: 1.04;
+  }
+
+  .lusion-cta-scroll-pill {
+    padding: 11px 20px;
+    font-size: 10.5px;
+    gap: 10px;
+    letter-spacing: 0.12em;
+    bottom: 22px;
+  }
+}
+
+@media (max-width: 360px) {
+  .lusion-cta-heading {
+    font-size: 34px;
+  }
+}
+
+/* ===================================================
+   REDUCED MOTION
+   =================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .lusion-char-track,
+  .lusion-pill-arrow {
+    animation: none !important;
+  }
+
+  .lusion-char--clone,
+  .lusion-pill-arrow--clone {
+    display: none !important;
+  }
+}
