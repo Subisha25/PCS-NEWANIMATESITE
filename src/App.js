@@ -59,8 +59,9 @@ function App() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const lenis = new Lenis({
-      duration: prefersReducedMotion ? 0.01 : 1.15,
-      lerp: prefersReducedMotion ? 1 : 0.085,
+      lerp: prefersReducedMotion ? 1 : 0.045,
+      wheelMultiplier: prefersReducedMotion ? 1 : 0.55,
+      touchMultiplier: prefersReducedMotion ? 1 : 0.7,
       smoothWheel: !prefersReducedMotion,
     });
 

@@ -161,7 +161,7 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
             start: "top top",
             end: `+=${scrollDistance}`,
             pin: stageRef.current,
-            scrub: 0.75,
+            scrub: 1.8,
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
@@ -262,8 +262,8 @@ export default function StrategicSection({ services = DEFAULT_SERVICES }) {
       };
     };
 
-    const desktopScroll = `${Math.max(480, pillars.length * 145)}%`;
-    const mobileScroll = `${Math.max(420, pillars.length * 125)}%`;
+    const desktopScroll = `${Math.max(640, pillars.length * 220)}%`;
+    const mobileScroll = `${Math.max(540, pillars.length * 185)}%`;
 
     // Desktop & laptop
     mm.add("(min-width: 901px)", () => buildTimeline(desktopScroll, false));

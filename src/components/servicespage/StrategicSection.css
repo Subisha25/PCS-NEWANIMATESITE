@@ -136,7 +136,7 @@
   z-index: 1;
   display: inline-block;
   font-family: "Anton", "Impact", "Bebas Neue", "Arial Narrow", sans-serif;
-  font-size: clamp(2.35rem, min(7.4vw, 11vh), 5.1rem);
+  font-size: clamp(2.35rem, min(7.4vw, 14vh), 5.1rem);
   font-weight: 400;
   line-height: 1.20;
   letter-spacing: -0.015em;
